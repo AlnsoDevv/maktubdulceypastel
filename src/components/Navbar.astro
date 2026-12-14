@@ -1,0 +1,119 @@
+---
+import { siteConfig } from '../config/site.config';
+---
+
+<header class="fixed top-0 inset-x-0 z-40 glass-bar transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <!-- Logo compacto que aparece al scrollear o al pasar a modo compacto -->
+    <a
+      href="#top"
+      class="nav-brand flex items-center gap-2.5 group focus:outline-none"
+      aria-label={`Ir al inicio de ${siteConfig.brand.name}`}
+    >
+      {siteConfig.brand.logoImage ? (
+        <img
+          src={siteConfig.brand.logoImage}
+          alt={siteConfig.brand.name}
+          class="h-8 w-auto object-contain"
+        />
+      ) : (
+        <span
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold tracking-wider border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--accent)] group-hover:scale-105 transition-transform"
+          style="font-family: 'Space Grotesk', sans-serif;"
+        >
+          {siteConfig.brand.shortMark}
+        </span>
+      )}
+      <span
+        class="hidden sm:inline text-sm font-semibold tracking-[0.18em] uppercase text-[var(--text)]"
+        style="font-family: 'Space Grotesk', sans-serif;"
+      >
+        {siteConfig.brand.name}
+      </span>
+    </a>
+
+    <!-- Selector de modo: Showroom (Scroll) vs Compacto -->
+    <div
+      class="flex items-center p-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 shadow-sm"
+      role="tablist"
+      aria-label="Modo de visualización"
+    >
+      <button
+        type="button"
+        data-set-view="scroll"
+        role="tab"
+        aria-selected={siteConfig.features.defaultView === 'scroll'}
+        class="view-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path d="M12 8v8m0 0-3-3m3 3 3-3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Showroom</span>
+      </button>
+
+      <button
+        type="button"
+        data-set-view="compact"
+        role="tab"
+        aria-selected={siteConfig.features.defaultView === 'compact'}
+        class="view-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Compacto</span>
+      </button>
+    </div>
+
+    <!-- Acción derecha: Carrito (si está activo) o Contacto rápido -->
+    <div class="flex items-center justify-end gap-2 min-w-[44px] sm:min-w-[120px]">
+      {siteConfig.features.enableCart ? (
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="relative inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)] text-sm font-medium transition-all cursor-pointer"
+          aria-label="Abrir pedido"
+        >
+          <svg class="w-4 h-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M6 8h12l-1 12H7L6 8Z" stroke-linejoin="round" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-medium">Pedido</span>
+          <span
+            id="cart-count-badge"
+            class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center bg-[var(--accent)] text-[var(--accent-contrast)] transition-transform"
+          >
+            0
+          </span>
+        </button>
+      ) : (
+        <a
+          href={`https://wa.me/${siteConfig.commerce.whatsappPhone}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity"
+        >
+          <span>Contacto</span>
+        </a>
+      )}
+    </div>
+  </div>
+</header>
+
+<style>
+  .view-tab {
+    color: var(--text-muted);
+  }
+  .view-tab:hover {
+    color: var(--text);
+  }
+  .view-tab[aria-selected="true"] {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 4px 16px var(--accent-soft);
+  }
+</style>

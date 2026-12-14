@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="kbBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chassis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353a45"/>
+      <stop offset="55%" stop-color="#1a1d23"/>
+      <stop offset="100%" stop-color="#0f1116"/>
+    </linearGradient>
+    <linearGradient id="knob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d08b"/>
+      <stop offset="100%" stop-color="#a8792f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#kbBg)"/>
+  <ellipse cx="400" cy="560" rx="290" ry="30" fill="#000" opacity="0.5"/>
+  <g transform="rotate(-8 400 400)">
+    <!-- Keyboard case -->
+    <rect x="115" y="275" width="570" height="242" rx="24" fill="url(#chassis)" stroke="#525866" stroke-width="2.5"/>
+    <rect x="134" y="294" width="532" height="204" rx="14" fill="#101217" stroke="#262a34" stroke-width="1.5"/>
+    <!-- Row 1 -->
+    <g fill="#232730" stroke="#363c4a" stroke-width="1">
+      <rect x="148" y="308" width="38" height="34" rx="6" fill="#e4b363" stroke="none"/>
+      <rect x="192" y="308" width="34" height="34" rx="6"/>
+      <rect x="232" y="308" width="34" height="34" rx="6"/>
+      <rect x="272" y="308" width="34" height="34" rx="6"/>
+      <rect x="312" y="308" width="34" height="34" rx="6"/>
+      <rect x="352" y="308" width="34" height="34" rx="6"/>
+      <rect x="392" y="308" width="34" height="34" rx="6"/>
+      <rect x="432" y="308" width="34" height="34" rx="6"/>
+      <rect x="472" y="308" width="34" height="34" rx="6"/>
+      <rect x="512" y="308" width="34" height="34" rx="6"/>
+      <rect x="552" y="308" width="54" height="34" rx="6" fill="#1a1d24"/>
+    </g>
+    <!-- Rotary Knob -->
+    <circle cx="634" cy="325" r="18" fill="url(#knob)"/>
+    <circle cx="634" cy="325" r="12" fill="#16181f"/>
+    <!-- Row 2 -->
+    <g fill="#232730" stroke="#363c4a" stroke-width="1">
+      <rect x="148" y="348" width="52" height="34" rx="6" fill="#1a1d24"/>
+      <rect x="206" y="348" width="34" height="34" rx="6"/>
+      <rect x="246" y="348" width="34" height="34" rx="6"/>
+      <rect x="286" y="348" width="34" height="34" rx="6"/>
+      <rect x="326" y="348" width="34" height="34" rx="6"/>
+      <rect x="366" y="348" width="34" height="34" rx="6"/>
+      <rect x="406" y="348" width="34" height="34" rx="6"/>
+      <rect x="446" y="348" width="34" height="34" rx="6"/>
+      <rect x="486" y="348" width="34" height="34" rx="6"/>
+      <rect x="526" y="348" width="34" height="34" rx="6"/>
+      <rect x="566" y="348" width="44" height="34" rx="6" fill="#1a1d24"/>
+      <rect x="616" y="348" width="36" height="34" rx="6" fill="#1a1d24"/>
+    </g>
+    <!-- Row 3 -->
+    <g fill="#232730" stroke="#363c4a" stroke-width="1">
+      <rect x="148" y="388" width="64" height="34" rx="6" fill="#1a1d24"/>
+      <rect x="218" y="388" width="34" height="34" rx="6"/>
+      <rect x="258" y="388" width="34" height="34" rx="6"/>
+      <rect x="298" y="388" width="34" height="34" rx="6"/>
+      <rect x="338" y="388" width="34" height="34" rx="6"/>
+      <rect x="378" y="388" width="34" height="34" rx="6"/>
+      <rect x="418" y="388" width="34" height="34" rx="6"/>
+      <rect x="458" y="388" width="34" height="34" rx="6"/>
+      <rect x="498" y="388" width="34" height="34" rx="6"/>
+      <rect x="538" y="388" width="72" height="34" rx="6" fill="#e4b363" stroke="none"/>
+      <rect x="616" y="388" width="36" height="34" rx="6" fill="#1a1d24"/>
+    </g>
+    <!-- Row 4 Spacebar -->
+    <g fill="#1a1d24" stroke="#363c4a" stroke-width="1">
+      <rect x="148" y="436" width="48" height="34" rx="6"/>
+      <rect x="202" y="436" width="48" height="34" rx="6"/>
+      <rect x="256" y="436" width="222" height="34" rx="6" fill="#262b35"/>
+      <rect x="484" y="436" width="42" height="34" rx="6"/>
+      <rect x="532" y="436" width="36" height="34" rx="6"/>
+      <rect x="574" y="436" width="36" height="34" rx="6"/>
+      <rect x="616" y="436" width="36" height="34" rx="6"/>
+    </g>
+  </g>
+</svg>

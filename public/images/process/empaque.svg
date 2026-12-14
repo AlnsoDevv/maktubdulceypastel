@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#2a140b"/>
+  <circle cx="300" cy="360" r="210" fill="#5a2e1a" opacity=".5"/>
+  <!-- Caja de pastelería con cinta roja -->
+  <rect x="145" y="305" width="310" height="235" rx="10" fill="#fbf3e4"/>
+  <rect x="135" y="275" width="330" height="46" rx="8" fill="#fffaf2" stroke="#e2d1bc" stroke-width="2"/>
+  <!-- Cinta vertical y horizontal -->
+  <rect x="278" y="275" width="44" height="265" fill="#c62f3a"/>
+  <rect x="145" y="405" width="310" height="34" fill="#c62f3a"/>
+  <!-- Lazo superior -->
+  <path d="M300 275 C255 215 195 235 225 275 Z" fill="#d93844"/>
+  <path d="M300 275 C345 215 405 235 375 275 Z" fill="#d93844"/>
+  <circle cx="300" cy="272" r="16" fill="#b0222d"/>
+  <!-- Estrellitas doradas -->
+  <circle cx="170" cy="215" r="7" fill="#ffd76a"/>
+  <circle cx="440" cy="210" r="6" fill="#f4a7b9"/>
+  <circle cx="475" cy="260" r="5" fill="#ffd76a"/>
+</svg>

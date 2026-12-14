@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#2a140b"/>
+  <circle cx="300" cy="360" r="210" fill="#5a2e1a" opacity=".5"/>
+  <!-- Galleta siendo decorada -->
+  <circle cx="285" cy="465" r="125" fill="#c98b4a"/>
+  <circle cx="285" cy="465" r="108" fill="#d9a15b"/>
+  <!-- Trazo de glasé real -->
+  <path d="M210 465 Q245 410 285 465 T360 465" stroke="#fbf3e4" stroke-width="14" stroke-linecap="round"/>
+  <path d="M235 510 Q285 545 335 510" stroke="#f4a7b9" stroke-width="12" stroke-linecap="round"/>
+  <!-- Manga pastelera -->
+  <g transform="rotate(-32 390 270)">
+    <path d="M350 130 L450 130 L412 340 L388 340 Z" fill="#f4a7b9"/>
+    <path d="M388 340 L412 340 L405 378 L395 378 Z" fill="#fbf3e4"/>
+    <path d="M355 170 H445 M364 220 H436" stroke="#fff" stroke-width="4" opacity=".4"/>
+  </g>
+</svg>

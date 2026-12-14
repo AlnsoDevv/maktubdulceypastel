@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <ellipse cx="400" cy="660" rx="290" ry="30" fill="#000" opacity=".3"/>
+  <g id="c">
+    <path d="M-90 40 h180 l-25 170 h-130 z" fill="#f4a7b9"/>
+    <path d="M-60 40 l10 170 M-20 40 l3 170 M20 40 l-3 170 M60 40 l-10 170" stroke="#e48aa0" stroke-width="6"/>
+    <path d="M-110 40 q0 -70 50 -80 q10 -60 60 -60 q50 0 60 60 q50 10 50 80 z" fill="#fbf3e4"/>
+    <path d="M-80 0 q30 -20 60 0 q30 -20 60 0 q30 -20 60 0" stroke="#efdcc0" stroke-width="8" fill="none"/>
+    <circle cx="0" cy="-110" r="22" fill="#c62f3a"/>
+    <rect x="-50" y="-30" width="12" height="5" rx="2" fill="#bfe6d3" transform="rotate(30)"/>
+    <rect x="30" y="-20" width="12" height="5" rx="2" fill="#f4a7b9" transform="rotate(-20)"/>
+    <rect x="-10" y="-60" width="12" height="5" rx="2" fill="#e2b25a"/>
+  </g>
+  <use href="#c" transform="translate(250 440) scale(.9)"/>
+  <g transform="translate(560 440) scale(.9)">
+    <path d="M-90 40 h180 l-25 170 h-130 z" fill="#bfe6d3"/>
+    <path d="M-60 40 l10 170 M-20 40 l3 170 M20 40 l-3 170 M60 40 l-10 170" stroke="#9fd2ba" stroke-width="6"/>
+    <path d="M-110 40 q0 -70 50 -80 q10 -60 60 -60 q50 0 60 60 q50 10 50 80 z" fill="#f4a7b9"/>
+    <circle cx="0" cy="-110" r="22" fill="#c62f3a"/>
+  </g>
+  <g transform="translate(405 330) scale(1.05)">
+    <path d="M-90 40 h180 l-25 170 h-130 z" fill="#5a2e1a"/>
+    <path d="M-110 40 q0 -70 50 -80 q10 -60 60 -60 q50 0 60 60 q50 10 50 80 z" fill="#7a3f22"/>
+    <path d="M-100 30 q10 30 25 0 q10 40 25 0 q15 30 30 0 q15 45 30 0 q12 30 25 0" fill="#5a2e1a"/>
+    <circle cx="0" cy="-110" r="22" fill="#c62f3a"/>
+  </g>
+</svg>

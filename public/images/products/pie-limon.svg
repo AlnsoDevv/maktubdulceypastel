@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <ellipse cx="400" cy="635" rx="280" ry="30" fill="#000" opacity=".28"/>
+  <ellipse cx="400" cy="595" rx="265" ry="44" fill="#fbf3e4"/>
+  <path d="M160 465 L640 465 L605 585 Q400 625 195 585 Z" fill="#c98b4a"/>
+  <ellipse cx="400" cy="465" rx="240" ry="46" fill="#f7df6e"/>
+  <!-- Copos de merengue tostado -->
+  <g>
+    <path d="M210 455 Q235 355 275 445 Q305 325 355 440 Q400 295 445 440 Q495 325 525 445 Q565 355 590 455 Q400 500 210 455 Z" fill="#fffaf0"/>
+    <path d="M235 405 Q250 375 262 395 M325 385 Q340 345 352 375 M392 340 Q402 308 414 345 M458 375 Q472 348 484 385 M542 395 Q555 372 568 405" stroke="#d49548" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <circle cx="560" cy="310" r="32" fill="#f6d860"/>
+  <path d="M560 284 L560 336 M534 310 L586 310" stroke="#fffaf0" stroke-width="3" opacity=".8"/>
+</svg>

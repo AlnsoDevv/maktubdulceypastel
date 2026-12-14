@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="lampGlow" cx="54%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cone" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3f4450"/>
+      <stop offset="50%" stop-color="#1b1e25"/>
+      <stop offset="100%" stop-color="#0d0f13"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9e732f"/>
+      <stop offset="50%" stop-color="#f1ce82"/>
+      <stop offset="100%" stop-color="#8b6223"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#lampGlow)"/>
+  <!-- Light cone -->
+  <polygon points="390,260 595,260 680,645 305,645" fill="url(#cone)"/>
+  <!-- Desk shadow -->
+  <ellipse cx="405" cy="650" rx="220" ry="26" fill="#000" opacity="0.45"/>
+  <!-- Base -->
+  <rect x="215" y="618" width="215" height="28" rx="14" fill="url(#metal)" stroke="#4c5261" stroke-width="2"/>
+  <rect x="255" y="612" width="60" height="6" rx="3" fill="url(#brass)"/>
+  <!-- Stem -->
+  <path d="M292 618 L292 315 C292 225, 365 205, 455 205 L535 205" stroke="url(#metal)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M292 618 L292 315 C292 225, 365 205, 455 205 L535 205" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3" stroke-linecap="round"/>
+  <!-- Lamp Head -->
+  <rect x="375" y="218" width="235" height="36" rx="18" fill="url(#metal)" stroke="#525868" stroke-width="2"/>
+  <!-- Warm LED bar -->
+  <rect x="398" y="248" width="188" height="10" rx="5" fill="#fef08a"/>
+  <!-- Brass joint -->
+  <circle cx="292" cy="315" r="14" fill="url(#brass)"/>
+</svg>

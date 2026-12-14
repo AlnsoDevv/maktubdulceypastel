@@ -1,0 +1,631 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MAKTUB · DULCE Y PASTEL
+   Paleta: chocolate, crema, rosa pastel y menta
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  --paper: #fbf3e4;          /* Crema vainilla */
+  --paper-ink: #3d1d10;      /* Chocolate texto */
+  --olive: #5a2e1a;          /* Chocolate con leche */
+  --olive-deep: #2a140b;     /* Chocolate amargo */
+  --sage: #d6efe3;           /* Menta pastel */
+  --gold: #e2b25a;           /* Dorado del logo */
+  --bg: #1c1410;             /* Fondo showroom café oscuro */
+  --bg-elevated: #271c16;    /* Superficie café */
+  --bg-card: rgba(246, 239, 230, 0.045);
+  --bg-card-hover: rgba(246, 239, 230, 0.085);
+  --border: rgba(246, 239, 230, 0.14);
+  --border-strong: rgba(246, 239, 230, 0.26);
+  --text: #faf4ec;           /* Crema clara */
+  --text-muted: #c9b8a6;     /* Café con leche suave */
+  --text-subtle: #96816e;
+  --nav-bg: rgba(28, 20, 16, 0.82);
+  --shadow-card: 0 28px 65px rgba(12, 7, 4, 0.55);
+  --accent: #f4a7b9;         /* Rosa pastel */
+  --accent-soft: rgba(244, 167, 185, 0.25);
+  --accent-contrast: #1a120e;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+[data-theme="light"] {
+  --paper: #f8f2ea;
+  --paper-ink: #2b1e17;
+  --olive: #35251c;
+  --olive-deep: #211712;
+  --sage: #d6efe3;
+  --bg: #f6efe6;
+  --bg-elevated: #fffaf3;
+  --bg-card: rgba(255, 250, 243, 0.86);
+  --bg-card-hover: #fffaf3;
+  --border: rgba(43, 30, 23, 0.12);
+  --border-strong: rgba(43, 30, 23, 0.24);
+  --text: #2b1e17;
+  --text-muted: #655042;
+  --text-subtle: #8f7766;
+  --nav-bg: rgba(246, 239, 230, 0.86);
+  --shadow-card: 0 22px 50px rgba(43, 30, 23, 0.12);
+  --accent: #f4a7b9;
+  --accent-soft: rgba(244, 167, 185, 0.28);
+  --accent-contrast: #1a120e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    /* Evita scroll horizontal por elementos decorativos fuera de eje */
+    overflow-x: clip;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(244, 167, 185, 0.09), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, rgba(214, 239, 227, 0.05), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA ÚNICA (Manrope para toda la página)
+   ========================================================================== */
+.font-display {
+  font-family: 'Manrope', system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.font-editorial {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* ==========================================================================
+   MONEDA 3D CON LOGO
+   ========================================================================== */
+.coin-scene {
+  perspective: 1400px;
+}
+
+.coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  /* Sin culling de caras traseras: evita que la moneda se vea hueca/transparente
+     en los ángulos cercanos al canto. */
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  transform-style: flat;
+  overflow: hidden;
+}
+
+.coin-aura {
+  animation: coinAura 7s ease-in-out infinite;
+}
+
+.coin-ground {
+  animation: coinGround 4.6s ease-in-out infinite;
+}
+
+.coin-float {
+  animation: coinFloat 5.2s ease-in-out infinite;
+}
+
+.hero-coin-scaler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-height: 780px) and (min-width: 640px) {
+  .hero-coin-scaler {
+    transform: scale(0.82);
+    margin-block: -26px;
+  }
+}
+
+@keyframes coinAura {
+  0%, 100% { opacity: 0.45; transform: scale(0.94); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+
+@keyframes coinGround {
+  0%, 100% { opacity: 0.32; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* ==========================================================================
+   SUPERFICIES Y TARJETAS
+   ========================================================================== */
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 0.45s var(--ease-out-soft),
+    border-color 0.45s var(--ease-out-soft),
+    transform 0.45s var(--ease-out-soft),
+    box-shadow 0.45s var(--ease-out-soft);
+}
+
+.surface-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.glass-bar {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.chamfer-card,
+.chamfer-card-sm {
+  border-radius: 1.35rem;
+}
+
+.footer-notched {
+  border-radius: 1.75rem;
+}
+
+/* ==========================================================================
+   PRELOADER + ENTRADAS
+   ========================================================================== */
+@keyframes preloaderPop {
+  0% { opacity: 0; transform: scale(0.78) translateY(18px); filter: blur(8px); }
+  65% { opacity: 1; transform: scale(1.035) translateY(0); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@keyframes preloaderBar {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes curtainExit {
+  0% { transform: translateY(0); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  100% { transform: translateY(-106%); border-bottom-left-radius: 48px; border-bottom-right-radius: 48px; }
+}
+
+@keyframes fadeUpIn {
+  0% { opacity: 0; transform: translateY(26px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+.animate-preloader-pop {
+  animation: preloaderPop 0.95s var(--ease-out-soft) forwards;
+}
+
+.animate-preloader-bar {
+  transform-origin: left;
+  animation: preloaderBar 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.animate-curtain-exit {
+  animation: curtainExit 0.9s var(--ease-out-soft) forwards;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUpIn 0.95s var(--ease-out-soft) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s ease-out forwards;
+}
+
+.delay-150 { animation-delay: 0.15s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-450 { animation-delay: 0.45s; }
+.delay-600 { animation-delay: 0.6s; }
+
+.animate-scroll-line {
+  animation: scrollLine 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* ==========================================================================
+   TRANSICIÓN ENTRE VISTAS
+   ========================================================================== */
+@keyframes pageSlideFromLeft {
+  0% { transform: translate3d(-102%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pageSlideFromRight {
+  0% { transform: translate3d(102%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-page-from-left {
+  animation: pageSlideFromLeft 0.78s var(--ease-out-soft) forwards;
+  will-change: transform;
+}
+
+.animate-page-from-right {
+  animation: pageSlideFromRight 0.78s var(--ease-out-soft) forwards;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL
+   ========================================================================== */
+.reveal-item,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item {
+  transform: translate3d(0, 34px, 0) scale(0.98);
+}
+
+.reveal-left {
+  transform: translate3d(-44px, 12px, 0) scale(0.98);
+}
+
+.reveal-right {
+  transform: translate3d(44px, 12px, 0) scale(0.98);
+}
+
+.reveal-item.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* En móvil los reveals entran desde abajo: evita desbordes horizontales */
+@media (max-width: 639px) {
+  .reveal-left,
+  .reveal-right {
+    transform: translate3d(0, 42px, 0) scale(0.98);
+  }
+}
+
+/* ==========================================================================
+   MODAL, CARRITO Y TOAST
+   ========================================================================== */
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes backdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalPanelIn {
+  0% { opacity: 0; transform: translate3d(0, 30px, 0) scale(0.96); filter: blur(8px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+@keyframes modalPanelOut {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.97); filter: blur(6px); }
+}
+
+@keyframes drawerPanelIn {
+  0% { transform: translate3d(104%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes drawerPanelOut {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(104%, 0, 0); }
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translate(-50%, 18px) scale(0.94); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.animate-backdrop-in { animation: backdropIn 0.32s ease-out both; }
+.animate-backdrop-out { animation: backdropOut 0.26s ease-in both; }
+.animate-modal-in { animation: modalPanelIn 0.55s var(--ease-out-soft) both; }
+.animate-modal-out { animation: modalPanelOut 0.28s ease-in both; }
+.animate-drawer-in { animation: drawerPanelIn 0.52s var(--ease-out-soft) both; }
+.animate-drawer-out { animation: drawerPanelOut 0.3s ease-in both; }
+.animate-toast-in { animation: toastIn 0.45s var(--ease-spring) both; }
+
+/* ==========================================================================
+   MICROINTERACCIONES
+   ========================================================================== */
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(26px) scale(0.97); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.animate-card-in {
+  opacity: 0;
+  animation: cardIn 0.7s var(--ease-out-soft) forwards;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.animate-badge-pop {
+  animation: badgePop 0.4s var(--ease-spring) both;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+  18% { opacity: 0.55; }
+  55% { opacity: 0.25; }
+  100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+}
+
+.shine-hover::after {
+  content: '';
+  position: absolute;
+  inset: -30% auto -30% 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shine-hover:hover::after {
+  animation: shimmerSweep 1.05s ease-out;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-13px) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+
+.float-bob {
+  animation: floatBob 5.5s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+  70% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.animate-pop-in {
+  opacity: 0;
+  animation: popIn 0.9s var(--ease-spring) forwards;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   DECORACIONES
+   ========================================================================== */
+.pastel-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #fbf3e4 0 90px,
+    #f8d6de 90px 180px,
+    #d6efe3 180px 270px
+  );
+}
+
+@keyframes snowFall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: var(--flake-opacity, 0.7); }
+  92% { opacity: var(--flake-opacity, 0.7); }
+  100% { transform: translate3d(var(--drift, 40px), 112vh, 0) rotate(360deg); opacity: 0; }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  color: #fff;
+  pointer-events: none;
+  line-height: 1;
+  animation: snowFall linear infinite;
+  will-change: transform;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55));
+}
+
+.snowflake-dot {
+  display: block;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+@keyframes dripDown {
+  0% { transform: scaleY(0); }
+  60% { transform: scaleY(1.08); }
+  100% { transform: scaleY(1); }
+}
+
+.drip-divider path {
+  transform-origin: top;
+  transform-box: fill-box;
+  animation: dripDown 1.4s var(--ease-spring) both;
+}
+
+/* ==========================================================================
+   SCROLLBAR + ACCESIBILIDAD
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   LUCES NAVIDEÑAS CÁLIDAS Y CINTA BASTÓN DE CARAMELO
+   ========================================================================== */
+.candy-cane-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c62f3a 0 14px,
+    #fbf3e4 14px 28px,
+    #2f7a4a 28px 34px,
+    #fbf3e4 34px 48px
+  );
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes bulbCorePulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.bulb-glow {
+  animation: bulbTwinkle 2.6s ease-in-out infinite;
+  filter: blur(4px);
+}
+
+.bulb-core {
+  animation: bulbCorePulse 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   MODO CELULAR SIN ANIMACIONES (scroll 100% nativo y fluido)
+   ========================================================================== */
+@media (max-width: 767px) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-pop-in,
+  .animate-card-in,
+  .reveal-item,
+  .reveal-left,
+  .reveal-right,
+  .reveal-visual {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .snowflake {
+    display: none !important;
+  }
+
+  .surface-card,
+  .glass-bar,
+  header {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .chamfer-card,
+  .chamfer-card-sm {
+    clip-path: none !important;
+  }
+
+  [data-showroom-section] {
+    contain: layout style paint;
+  }
+}
+
+/* ==========================================================================
+   BORDES MÁS RECTOS Y EDITORIALES EN TODA LA PÁGINA
+   ========================================================================== */
+.rounded-\[2rem\],
+.rounded-3xl {
+  border-radius: 0.55rem !important;
+}
+
+.rounded-2xl {
+  border-radius: 0.45rem !important;
+}
+
+.rounded-xl {
+  border-radius: 0.35rem !important;
+}
+
+.rounded-lg {
+  border-radius: 0.28rem !important;
+}

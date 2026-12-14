@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bagBg" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fabric" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c333c"/>
+      <stop offset="55%" stop-color="#171a20"/>
+      <stop offset="100%" stop-color="#0d0f13"/>
+    </linearGradient>
+    <linearGradient id="buckle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8883b"/>
+      <stop offset="50%" stop-color="#f3d08b"/>
+      <stop offset="100%" stop-color="#946a27"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bagBg)"/>
+  <ellipse cx="400" cy="605" rx="235" ry="26" fill="#000" opacity="0.5"/>
+  <!-- Strap -->
+  <path d="M160 390 C150 230, 650 230, 640 390" stroke="#181b21" stroke-width="28" stroke-linecap="round"/>
+  <!-- Magnetic Buckle on strap -->
+  <rect x="366" y="254" width="68" height="32" rx="8" fill="#12141a" stroke="url(#buckle)" stroke-width="2.5"/>
+  <!-- Main Sling Body -->
+  <rect x="165" y="315" width="470" height="255" rx="48" fill="url(#fabric)" stroke="#485060" stroke-width="2.5"/>
+  <!-- Front Waterproof Zipper -->
+  <line x1="215" y1="402" x2="585" y2="402" stroke="#0a0c0f" stroke-width="10" stroke-linecap="round"/>
+  <line x1="215" y1="402" x2="585" y2="402" stroke="#3d4554" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- Zipper Pull -->
+  <rect x="520" y="394" width="38" height="16" rx="6" fill="url(#buckle)"/>
+  <!-- Lower Panel Seam -->
+  <path d="M195 505 C320 530, 480 530, 605 505" stroke="#2d3440" stroke-width="2"/>
+  <!-- Brand Tag -->
+  <rect x="220" y="468" width="66" height="22" rx="6" fill="#0d0f14" stroke="#3c4352" stroke-width="1.5"/>
+  <rect x="234" y="477" width="38" height="4" rx="2" fill="#10b981"/>
+</svg>

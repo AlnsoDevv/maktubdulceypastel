@@ -1,0 +1,188 @@
+import { useEffect, useRef, useState } from 'react';
+import { siteConfig, type ViewMode } from '../config/site.config';
+import { ChristmasLights } from './Decor';
+
+interface NavbarProps {
+  viewMode: ViewMode;
+  onChangeView: (mode: ViewMode) => void;
+  overLightHero: boolean;
+  onHome: () => void;
+}
+
+export function Navbar({
+  viewMode,
+  onChangeView,
+  overLightHero,
+  onHome,
+}: NavbarProps) {
+  const isLightBar = viewMode === 'scroll' && overLightHero;
+  const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+      setScrolled(window.scrollY > 10);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <header
+      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 md:backdrop-blur-md border-b ${
+        isLightBar
+          ? 'bg-[#fbf3e4]/95 md:bg-[#fbf3e4]/88 border-[#5a2e1a]/12 text-[#3d1d10]'
+          : 'bg-[#2a140b]/95 md:bg-[#2a140b]/88 border-[#fbf3e4]/12 text-[#fbf3e4]'
+      } ${scrolled ? 'shadow-md md:shadow-[0_14px_40px_rgba(0,0,0,0.16)]' : 'shadow-none'}`}
+    >
+      {/* Cinta fina de bastón de caramelo navideño */}
+      <div aria-hidden="true" className="h-1.5 w-full candy-cane-bar" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        {/* Top-left: Mini moneda circular + Wordmark */}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onHome();
+          }}
+          aria-label={`Ir al inicio de ${siteConfig.brand.name}`}
+          className="flex items-center gap-2.5 group focus:outline-none"
+        >
+          {siteConfig.brand.logoImage ? (
+            <>
+              <img
+                src={siteConfig.brand.logoImage}
+                alt={siteConfig.brand.name}
+                className="h-10 w-10 rounded-full object-cover border-2 border-[#e2b25a] shadow-md transition-transform duration-500 group-hover:rotate-[360deg]"
+              />
+              <div className="hidden sm:flex flex-col leading-none">
+                <span className="font-display text-base font-bold uppercase tracking-[0.18em] leading-none">
+                  {siteConfig.brand.nameFirst}
+                </span>
+                <span className="font-editorial italic text-sm leading-none mt-0.5 text-[#f4a7b9]">
+                  Dulce y Pastel
+                </span>
+              </div>
+            </>
+          ) : (
+            <>
+              <span
+                className={`w-9 h-9 rounded-full flex items-center justify-center font-display text-sm font-bold tracking-tight border-2 transition-transform group-hover:rotate-12 ${
+                  isLightBar
+                    ? 'bg-[#5a2e1a] text-[#f4a7b9] border-[#e2b25a]'
+                    : 'bg-[#f4a7b9] text-[#3d1d10] border-[#e2b25a]'
+                }`}
+              >
+                {siteConfig.brand.shortMark}
+              </span>
+              <div className="hidden sm:flex flex-col leading-none">
+                <span className="font-editorial italic text-base leading-none">
+                  {siteConfig.brand.nameFirst}
+                </span>
+                <span className="font-display text-xs font-bold uppercase tracking-[0.18em] leading-none mt-0.5">
+                  {siteConfig.brand.nameSecond}
+                </span>
+              </div>
+            </>
+          )}
+        </a>
+
+        {/* Top-center: Selector de modo Showroom <-> Compacto */}
+        <div
+          className={`flex items-center p-1 rounded-xl border transition-colors ${
+            isLightBar
+              ? 'border-[#2b1e17]/15 bg-[#fffaf3]/85'
+              : 'border-[#f6efe6]/15 bg-[#271c16]/90'
+          }`}
+          role="tablist"
+          aria-label="Modo de visualización"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'scroll'}
+            onClick={() => onChangeView('scroll')}
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-300 cursor-pointer ${
+              viewMode === 'scroll'
+                ? 'bg-[var(--accent)] text-[#1c1410] shadow-sm'
+                : isLightBar
+                  ? 'text-[#2b1e17]/65 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/65 hover:text-[#faf4ec]'
+            }`}
+          >
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M12 8v8m0 0-3-3m3 3 3-3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Vitrina</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'compact'}
+            onClick={() => onChangeView('compact')}
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-300 cursor-pointer ${
+              viewMode === 'compact'
+                ? 'bg-[var(--accent)] text-[#1c1410] shadow-sm'
+                : isLightBar
+                  ? 'text-[#2b1e17]/65 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/65 hover:text-[#faf4ec]'
+            }`}
+          >
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Catálogo</span>
+          </button>
+        </div>
+
+        {/* Espaciador equilibrado a la derecha (el carrito ahora vive flotante sobre WhatsApp) */}
+        <div className="hidden sm:flex items-center justify-end min-w-[120px]">
+          <a
+            href={siteConfig.socials[0]?.href ?? 'https://www.instagram.com/maktubdulceypastel/'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] font-bold uppercase tracking-[0.16em] opacity-70 hover:opacity-100 hover:text-[var(--accent)] transition-all"
+          >
+            Instagram ↗
+          </a>
+        </div>
+      </div>
+
+      {/* Progreso de lectura */}
+      <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] overflow-hidden bg-white/5">
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-[var(--accent)] via-[#e2b25a] to-[var(--accent)]"
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
+      {/* Guirnalda de luces cálidas navideñas colgando bajo la barra */}
+      <ChristmasLights className="absolute left-0 right-0 -bottom-9 sm:-bottom-11 opacity-90" />
+    </header>
+  );
+}

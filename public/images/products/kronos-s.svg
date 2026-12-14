@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="krBg" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e5666"/>
+      <stop offset="50%" stop-color="#1b1f27"/>
+      <stop offset="100%" stop-color="#0c0e13"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#e4b363"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#krBg)"/>
+  <ellipse cx="400" cy="615" rx="165" ry="22" fill="#000" opacity="0.5"/>
+  <!-- Outer Aluminum Dial -->
+  <circle cx="400" cy="395" r="205" fill="url(#ring)" stroke="#5b6374" stroke-width="3"/>
+  <!-- Inner OLED Display -->
+  <circle cx="400" cy="395" r="168" fill="#07090d" stroke="#222733" stroke-width="2"/>
+  <!-- Progress Arc -->
+  <circle cx="400" cy="395" r="142" stroke="#1b212d" stroke-width="8" fill="none"/>
+  <path d="M400 253 A142 142 0 1 1 278 468" stroke="url(#arc)" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Digital Time -->
+  <text x="400" y="410" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="600" letter-spacing="4">25:00</text>
+  <text x="400" y="454" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="6">FOCUS MODE</text>
+  <!-- Top notch -->
+  <rect x="396" y="205" width="8" height="22" rx="4" fill="#e4b363"/>
+</svg>

@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Permitir indexación explícita para buscadores e IAs (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: /sitemap.xml

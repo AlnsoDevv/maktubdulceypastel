@@ -1,0 +1,122 @@
+---
+import { siteConfig } from '../config/site.config';
+---
+
+<div
+  id="product-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+>
+  <!-- Backdrop -->
+  <div
+    data-close-modal
+    class="absolute inset-0 bg-black/75 backdrop-blur-md transition-opacity"
+  ></div>
+
+  <!-- Contenedor del modal -->
+  <div class="relative z-10 w-full max-w-4xl max-h-[90svh] overflow-y-auto rounded-[2rem] border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl">
+    <!-- Botón cerrar -->
+    <button
+      type="button"
+      data-close-modal
+      class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+      aria-label="Cerrar detalle"
+    >
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="grid grid-cols-1 md:grid-cols-12">
+      <!-- Imagen del producto -->
+      <div class="md:col-span-6 p-8 flex flex-col items-center justify-center bg-[var(--bg)]/50 border-b md:border-b-0 md:border-r border-[var(--border)] relative">
+        <span
+          id="modal-badge"
+          class="hidden absolute top-5 left-5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30"
+        ></span>
+
+        <img
+          id="modal-image"
+          src=""
+          alt=""
+          class="w-full max-w-[340px] aspect-square object-contain"
+        />
+      </div>
+
+      <!-- Detalles del producto -->
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col">
+        <p id="modal-category" class="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--accent)]"></p>
+
+        <h2
+          id="modal-title"
+          class="mt-1.5 text-2xl sm:text-3xl font-bold text-[var(--text)]"
+          style="font-family: 'Space Grotesk', sans-serif;"
+        ></h2>
+
+        <p id="modal-subtitle" class="mt-1 text-sm text-[var(--text-muted)]"></p>
+
+        <div class="mt-4 flex items-baseline gap-2.5">
+          <span
+            id="modal-price"
+            class="text-2xl sm:text-3xl font-bold text-[var(--text)]"
+            style="font-family: 'Space Grotesk', sans-serif;"
+          ></span>
+          <span id="modal-compare-price" class="hidden text-sm line-through text-[var(--text-subtle)]"></span>
+          <span class="text-xs uppercase tracking-wider text-[var(--text-subtle)]">
+            {siteConfig.commerce.currencyCode}
+          </span>
+        </div>
+
+        <p id="modal-description" class="mt-4 text-sm text-[var(--text-muted)] leading-relaxed"></p>
+
+        <!-- Selector de variantes -->
+        <div id="modal-variants-wrapper" class="mt-5 hidden">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)] mb-2.5">
+            Acabado / Variante: <span id="modal-selected-variant" class="text-[var(--text)] normal-case font-medium"></span>
+          </p>
+          <div id="modal-variants-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Especificaciones -->
+        <div class="mt-5 pt-5 border-t border-[var(--border)]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)] mb-2.5">
+            Especificaciones
+          </p>
+          <ul id="modal-specs" class="space-y-1.5 text-xs sm:text-sm text-[var(--text-muted)]"></ul>
+        </div>
+
+        <!-- Acciones -->
+        <div class="mt-7 pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row gap-3">
+          {siteConfig.features.enableCart ? (
+            <>
+              <button
+                type="button"
+                id="modal-add-cart-btn"
+                class="flex-1 px-5 py-3 rounded-full text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-95 transition-opacity cursor-pointer"
+              >
+                {siteConfig.commerce.addToCartLabel}
+              </button>
+              <button
+                type="button"
+                id="modal-whatsapp-btn"
+                class="px-5 py-3 rounded-full text-sm font-medium border border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)] text-[var(--text)] transition-colors cursor-pointer"
+              >
+                WhatsApp directo
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              id="modal-whatsapp-btn"
+              class="flex-1 px-5 py-3 rounded-full text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-95 transition-opacity cursor-pointer"
+            >
+              {siteConfig.commerce.directBuyLabel}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

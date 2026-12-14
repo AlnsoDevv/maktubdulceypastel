@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#2a140b"/>
+  <circle cx="300" cy="360" r="210" fill="#5a2e1a" opacity=".5"/>
+  <!-- Base giratoria de pastelería -->
+  <rect x="276" y="520" width="48" height="62" rx="8" fill="#d8a64e"/>
+  <ellipse cx="300" cy="585" rx="95" ry="18" fill="#b8883b"/>
+  <ellipse cx="300" cy="515" rx="175" ry="26" fill="#fbf3e4"/>
+  <!-- Torta en armado -->
+  <rect x="175" y="315" width="250" height="195" fill="#6b3a1f"/>
+  <rect x="175" y="378" width="250" height="16" fill="#f4a7b9"/>
+  <rect x="175" y="445" width="250" height="16" fill="#fbf3e4"/>
+  <ellipse cx="300" cy="315" rx="125" ry="26" fill="#8a4a2a"/>
+  <!-- Espátula alisando -->
+  <g transform="rotate(-14 430 330)">
+    <rect x="385" y="315" width="135" height="22" rx="6" fill="#e2e8f0"/>
+    <rect x="510" y="310" width="58" height="32" rx="8" fill="#c62f3a"/>
+  </g>
+</svg>

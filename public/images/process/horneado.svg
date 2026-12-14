@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#2a140b"/>
+  <circle cx="300" cy="340" r="210" fill="#5a2e1a" opacity=".5"/>
+  <!-- Bowl de mezcla -->
+  <path d="M135 370 H465 C460 495 395 555 300 555 C205 555 140 495 135 370 Z" fill="#fbf3e4"/>
+  <ellipse cx="300" cy="370" rx="165" ry="26" fill="#e8d4b8"/>
+  <ellipse cx="300" cy="372" rx="142" ry="18" fill="#c98b4a"/>
+  <!-- Batidor -->
+  <g transform="rotate(24 340 270)">
+    <rect x="330" y="105" width="22" height="125" rx="10" fill="#d8a64e"/>
+    <path d="M341 230 C305 280 305 345 341 375 C377 345 377 280 341 230 Z" stroke="#fbf3e4" stroke-width="5"/>
+    <path d="M341 230 C322 280 322 345 341 375 C360 345 360 280 341 230 Z" stroke="#fbf3e4" stroke-width="4"/>
+  </g>
+  <!-- Harina / chispas flotando -->
+  <circle cx="195" cy="245" r="7" fill="#fbf3e4" opacity=".7"/>
+  <circle cx="235" cy="205" r="5" fill="#f4a7b9" opacity=".8"/>
+  <circle cx="430" cy="255" r="6" fill="#fbf3e4" opacity=".6"/>
+</svg>

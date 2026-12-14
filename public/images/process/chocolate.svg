@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#2a140b"/>
+  <circle cx="300" cy="350" r="210" fill="#4a2414" opacity=".6"/>
+  <!-- Olla / cuchara vertiendo chocolate derretido -->
+  <path d="M210 155 C210 125 390 125 390 155 L365 255 C355 295 245 295 235 255 Z" fill="#d8a64e"/>
+  <path d="M265 265 C265 360 275 430 300 485 C325 430 335 360 335 265 Z" fill="#6b3a1f"/>
+  <path d="M286 280 C286 350 292 410 300 455" stroke="#a6643c" stroke-width="7" stroke-linecap="round"/>
+  <!-- Charco de chocolate brillante -->
+  <ellipse cx="300" cy="515" rx="175" ry="44" fill="#5a2e1a"/>
+  <ellipse cx="300" cy="510" rx="145" ry="30" fill="#7a3f22"/>
+  <path d="M220 505 Q265 492 315 504" stroke="#c98b4a" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+  <!-- Trozos de cacao -->
+  <rect x="135" y="420" width="54" height="42" rx="6" fill="#4a2414" transform="rotate(-18 162 441)"/>
+  <rect x="420" y="410" width="50" height="40" rx="6" fill="#4a2414" transform="rotate(15 445 430)"/>
+</svg>

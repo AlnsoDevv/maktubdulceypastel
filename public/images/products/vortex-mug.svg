@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="mugBg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6b3420"/>
+      <stop offset="32%" stop-color="#c96b45"/>
+      <stop offset="68%" stop-color="#9e4a2a"/>
+      <stop offset="100%" stop-color="#4d2213"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#191b20"/>
+      <stop offset="40%" stop-color="#353944"/>
+      <stop offset="100%" stop-color="#101216"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#mugBg)"/>
+  <ellipse cx="400" cy="642" rx="135" ry="22" fill="#000" opacity="0.5"/>
+  <!-- Lid -->
+  <rect x="275" y="195" width="250" height="60" rx="16" fill="url(#lid)" stroke="#4f5666" stroke-width="2"/>
+  <rect x="292" y="182" width="216" height="20" rx="10" fill="#181a20"/>
+  <!-- Metallic ring -->
+  <rect x="282" y="254" width="236" height="10" fill="#e4b363"/>
+  <!-- Tumbler Body -->
+  <path d="M282 264 L518 264 L496 602 C494 624, 476 636, 454 636 L346 636 C324 636, 306 624, 304 602 Z" fill="url(#body)"/>
+  <!-- Subtle highlight -->
+  <path d="M332 282 L344 612" stroke="#ffffff" stroke-opacity="0.22" stroke-width="10" stroke-linecap="round"/>
+  <!-- Minimalist emblem -->
+  <circle cx="400" cy="435" r="24" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="400" cy="435" r="6" fill="#ffffff" fill-opacity="0.5"/>
+</svg>

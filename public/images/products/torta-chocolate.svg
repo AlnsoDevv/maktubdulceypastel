@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="cake" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a2414"/><stop offset=".5" stop-color="#7a3f22"/><stop offset="1" stop-color="#3d1d10"/>
+    </linearGradient>
+    <linearGradient id="gan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4a2a"/><stop offset="1" stop-color="#4a2414"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="400" cy="640" rx="260" ry="34" fill="#000" opacity=".3"/>
+  <ellipse cx="400" cy="610" rx="250" ry="40" fill="#fbf3e4"/>
+  <ellipse cx="400" cy="600" rx="250" ry="40" fill="#fff"/>
+  <rect x="200" y="330" width="400" height="260" fill="url(#cake)"/>
+  <ellipse cx="400" cy="590" rx="200" ry="34" fill="#3d1d10"/>
+  <rect x="200" y="420" width="400" height="18" fill="#f4a7b9"/>
+  <rect x="200" y="500" width="400" height="18" fill="#f4a7b9"/>
+  <ellipse cx="400" cy="330" rx="200" ry="40" fill="url(#gan)"/>
+  <path d="M200 330 v40 q15 40 30 0 v-10 q12 70 28 0 q14 30 30 0 v20 q14 60 30 0 q15 20 30 0 v-10 q14 80 32 0 q14 30 30 0 q14 50 30 0 q15 20 30 0 v20 q14 50 30 0 q12 20 26 0 v-60 z" fill="#5a2e1a"/>
+  <circle cx="340" cy="300" r="20" fill="#c62f3a"/><circle cx="370" cy="290" r="20" fill="#d63a45"/>
+  <path d="M380 270 q30 -40 70 -20 q-30 10 -40 40 z" fill="#2f7a4a"/>
+  <path d="M360 275 q-40 -30 -70 -5 q30 5 40 30 z" fill="#3d8f58"/>
+  <circle cx="460" cy="305" r="10" fill="#fbf3e4"/><circle cx="490" cy="320" r="8" fill="#fbf3e4"/><circle cx="300" cy="320" r="8" fill="#fbf3e4"/>
+</svg>
