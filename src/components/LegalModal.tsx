@@ -162,9 +162,9 @@ export function LegalModal({ tab, onChangeTab, onClose }: LegalModalProps) {
             <div>
               <h3 className="font-bold text-white mb-1">2. Almacenamiento local del navegador</h3>
               <p>
-                Para tu comodidad, tu carrito de compras y las reseñas que escribas se guardan
-                únicamente en tu propio dispositivo mediante <code>localStorage</code>. Puedes
-                borrarlos en cualquier momento limpiando los datos del navegador.
+                Para tu comodidad, tu carrito de compras se guarda únicamente en tu propio
+                dispositivo mediante <code>localStorage</code>. Puedes borrarlo en cualquier momento
+                limpiando los datos del navegador.
               </p>
             </div>
 
