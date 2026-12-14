@@ -70,11 +70,13 @@ export function Navbar({
         >
           {siteConfig.brand.logoImage ? (
             <>
-              <img
-                src={siteConfig.brand.logoImage}
-                alt={siteConfig.brand.name}
-                className="h-10 w-10 rounded-full object-cover border-2 border-[#e2b25a] shadow-md transition-transform duration-500 group-hover:rotate-[360deg]"
-              />
+              <span className="h-10 w-10 rounded-full overflow-hidden bg-[#5a2e1a] shadow-md shrink-0 inline-flex items-center justify-center transition-transform duration-500 group-hover:rotate-[360deg]">
+                <img
+                  src={siteConfig.brand.logoImage}
+                  alt={siteConfig.brand.name}
+                  className="w-full h-full object-cover scale-[1.08]"
+                />
+              </span>
               <div className="hidden sm:flex flex-col leading-none">
                 <span className="font-display text-base font-bold uppercase tracking-[0.18em] leading-none">
                   {siteConfig.brand.nameFirst}
