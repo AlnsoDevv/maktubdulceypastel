@@ -333,7 +333,9 @@ export default function App() {
   const handleUpdateQty = (index: number, delta: number) => {
     setCart((prev) =>
       prev
-        .map((item, idx) => (idx === index ? { ...item, qty: item.qty + delta } : item))
+        .map((item, idx) =>
+          idx === index ? { ...item, qty: Math.min(20, item.qty + delta) } : item
+        )
         .filter((item) => item.qty > 0)
     );
   };

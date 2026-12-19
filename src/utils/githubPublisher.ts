@@ -32,6 +32,16 @@ export function compressImageFile(file: File, maxDimension = 1200): Promise<{
   extension: string;
 }> {
   return new Promise((resolve, reject) => {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      reject(new Error('Solo se permiten imágenes JPG, PNG o WebP.'));
+      return;
+    }
+    if (file.size === 0 || file.size > 10 * 1024 * 1024) {
+      reject(new Error('La imagen debe pesar menos de 10 MB.'));
+      return;
+    }
+
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
     reader.onload = () => {

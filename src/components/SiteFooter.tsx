@@ -86,7 +86,9 @@ export function SiteFooter() {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5">
-                {siteConfig.socials.map((social) => (
+                {siteConfig.socials
+                  .filter((s) => /^(https?:\/\/|mailto:)/i.test(s.href))
+                  .map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
