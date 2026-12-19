@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { products, categories, type Product } from '../data/products';
 import { siteConfig } from '../config/site.config';
+import { getSeasonPreset } from '../config/seasons';
 import { TopoBackdrop } from './TopoBackdrop';
 import { HollyAccent } from './Decor';
 
@@ -52,18 +53,18 @@ export function CompactView({
   return (
     <section
       id="view-compact"
-      className="relative pt-24 pb-24 px-4 sm:px-6 min-h-[88svh] bg-[#2a140b] text-[#fbf3e4] overflow-hidden"
+      className="relative pt-24 pb-24 px-4 sm:px-6 min-h-[88svh] bg-[var(--olive-deep)] text-[#fbf3e4] overflow-hidden transition-colors duration-300"
     >
       <TopoBackdrop strokeColor="#f6efe6" opacity={0.05} />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Encabezado 2 columnas estilo Hall of Fame */}
+        {/* Encabezado 2 columnas */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
               <HollyAccent className="w-8 h-5" />
-              <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#ffd76a]">
-                ESPECIAL NAVIDAD · PEDIDOS ABIERTOS
+              <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[var(--accent)]">
+                {siteConfig.hero.eyebrow} · PEDIDOS ABIERTOS
               </p>
             </div>
             <h1 className="leading-[0.96]">
@@ -71,7 +72,7 @@ export function CompactView({
                 MENÚ DE{' '}
               </span>
               <span className="font-editorial italic text-4xl sm:text-5xl text-[var(--accent)]">
-                Navidad
+                {getSeasonPreset(siteConfig.theme.season).label}
               </span>
             </h1>
             <p className="mt-2 text-sm text-white/65">{siteConfig.brand.tagline}</p>
@@ -97,7 +98,7 @@ export function CompactView({
                 setSearchQuery(e.target.value.replace(/[\u0000-\u001F\u007F<>]/g, '').slice(0, 80))
               }
               placeholder="Buscar producto o categoría..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl text-sm border border-[#f6efe6]/15 bg-[#3d1d10] text-[#faf4ec] placeholder:text-[#faf4ec]/40 focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 transition-all duration-300"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl text-sm border border-[#f6efe6]/15 bg-[var(--bg-elevated)] text-[#faf4ec] placeholder:text-[#faf4ec]/40 focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 transition-all duration-300"
             />
           </div>
         </div>
@@ -145,9 +146,9 @@ export function CompactView({
                 className={`group relative flex flex-col ${instant ? '' : 'animate-card-in'}`}
                 style={{ animationDelay: instant ? undefined : `${Math.min(index, 6) * 55}ms` }}
               >
-                <div className="chamfer-card-sm flex-1 flex flex-col rounded-2xl border border-[#f6efe6]/18 bg-[#3d1d10] overflow-hidden transition-all duration-500 group-hover:border-[var(--accent)]/70 group-hover:-translate-y-1.5 group-hover:shadow-[0_26px_60px_rgba(0,0,0,0.45)]">
+                <div className="chamfer-card-sm flex-1 flex flex-col rounded-2xl border border-[#f6efe6]/18 bg-[var(--bg-elevated)] overflow-hidden transition-all duration-500 group-hover:border-[var(--accent)]/70 group-hover:-translate-y-1.5 group-hover:shadow-[0_26px_60px_rgba(0,0,0,0.45)]">
                   {/* Imagen aislada con cambio directo de fotos */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2a140b]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--olive-deep)]">
                     <button
                       type="button"
                       onClick={() => onOpenProduct(product)}

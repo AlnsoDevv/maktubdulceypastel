@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteConfig, type ViewMode } from './config/site.config';
+import { getSeasonPreset } from './config/seasons';
 import { products, type Product } from './data/products';
 import { PreloaderCurtain } from './components/PreloaderCurtain';
 import { Navbar } from './components/Navbar';
@@ -17,6 +18,7 @@ import {
 } from './components/CartDrawer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { Snowfall } from './components/Decor';
+import { LiveEditorPanel } from './components/LiveEditorPanel'; // TEMPORAL: eliminar tras reunión con cliente
 import { navigateTo, parseRoute, productPath, type Route } from './lib/router';
 
 const CART_STORAGE_KEY = `showroom_cart_${siteConfig.brand.name
@@ -95,6 +97,7 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>(loadInitialCart);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('metro-grecia');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [editVersion, setEditVersion] = useState(0); // TEMPORAL: refresca vista en vivo desde LiveEditorPanel
   const toastTimerRef = useRef<number | undefined>(undefined);
   const viewTransitionTimerRef = useRef<number | undefined>(undefined);
 
@@ -105,13 +108,16 @@ export default function App() {
     setPreloaderDone(true);
   }, []);
 
-  // Aplicar tema y acento desde siteConfig
+  // Aplicar tema, estación del año y acento desde siteConfig (también en vivo desde el editor)
   useEffect(() => {
     const root = document.documentElement;
+    const season = getSeasonPreset(siteConfig.theme.season);
     root.setAttribute('data-theme', siteConfig.theme.mode);
-    root.style.setProperty('--accent', siteConfig.theme.accent);
-    root.style.setProperty('--accent-soft', siteConfig.theme.accentSoft);
-  }, []);
+    root.setAttribute('data-season', season.id);
+    root.style.setProperty('--accent', siteConfig.theme.accent || season.accent);
+    root.style.setProperty('--accent-soft', siteConfig.theme.accentSoft || season.accentSoft);
+    root.style.setProperty('--season-badge', season.badgeBg);
+  }, [editVersion]);
 
   // Enrutado SPA: escucha popstate (botones atrás/adelante y navigateTo)
   useEffect(() => {
@@ -243,7 +249,7 @@ export default function App() {
       heroObserver?.disconnect();
       dotObserver?.disconnect();
     };
-  }, [viewMode, isProductPage, route]);
+  }, [viewMode, isProductPage, route, editVersion]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -493,6 +499,11 @@ export default function App() {
         cartCount={totalCartItems}
         onOpenCart={() => setIsCartOpen(true)}
       />
+
+      {/* Editor en vivo SOLO en desarrollo local (npm run dev); nunca existe en producción */}
+      {import.meta.env.DEV && (
+        <LiveEditorPanel onLiveChange={() => setEditVersion((v) => v + 1)} />
+      )}
 
       {/* Toast sutil de confirmación */}
       <div

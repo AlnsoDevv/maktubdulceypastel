@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { siteConfig } from '../config/site.config';
+import { getSeasonPreset, type SeasonTheme } from '../config/seasons';
 import { CoinLogo } from './CoinLogo';
 import { HollyAccent, Snowfall } from './Decor';
 
@@ -9,10 +10,22 @@ interface HeroLogoProps {
   instant?: boolean;
 }
 
-type OrnamentKind = 'flake' | 'star' | 'candy' | 'cookie' | 'bow';
+type OrnamentKind =
+  | 'flake'
+  | 'star'
+  | 'candy'
+  | 'cookie'
+  | 'bow'
+  | 'sun'
+  | 'wave'
+  | 'palm'
+  | 'leaf'
+  | 'acorn'
+  | 'ice'
+  | 'flower'
+  | 'butterfly';
 
-/** Decoraciones de pastelería flotando alrededor de la moneda (SVG, sin emojis). */
-const ORNAMENTS: Array<{
+interface OrnamentItem {
   kind: OrnamentKind;
   top: string;
   left: string;
@@ -21,16 +34,146 @@ const ORNAMENTS: Array<{
   opacity: number;
   r: string;
   delay: string;
-}> = [
-  { kind: 'flake', top: '17%', left: '10%', size: 42, color: '#5a2e1a', opacity: 0.32, r: '-12deg', delay: '0s' },
-  { kind: 'cookie', top: '62%', left: '8%', size: 54, color: '#a6643c', opacity: 0.9, r: '8deg', delay: '0.5s' },
-  { kind: 'candy', top: '20%', left: '85%', size: 52, color: '#e58fa4', opacity: 0.95, r: '14deg', delay: '1s' },
-  { kind: 'flake', top: '72%', left: '87%', size: 34, color: '#5a2e1a', opacity: 0.28, r: '0deg', delay: '0.2s' },
-  { kind: 'bow', top: '9%', left: '63%', size: 40, color: '#c62f3a', opacity: 0.85, r: '-6deg', delay: '1.35s' },
-  { kind: 'star', top: '80%', left: '29%', size: 28, color: '#e2b25a', opacity: 0.95, r: '0deg', delay: '0.75s' },
-];
+}
+
+/** Ornamentos flotantes personalizados para cada estación del año */
+const SEASON_ORNAMENTS: Record<SeasonTheme, OrnamentItem[]> = {
+  navidad: [
+    { kind: 'flake', top: '17%', left: '10%', size: 42, color: '#5a2e1a', opacity: 0.34, r: '-12deg', delay: '0s' },
+    { kind: 'cookie', top: '62%', left: '8%', size: 54, color: '#a6643c', opacity: 0.9, r: '8deg', delay: '0.5s' },
+    { kind: 'candy', top: '20%', left: '85%', size: 52, color: '#e58fa4', opacity: 0.95, r: '14deg', delay: '1s' },
+    { kind: 'flake', top: '72%', left: '87%', size: 34, color: '#5a2e1a', opacity: 0.3, r: '0deg', delay: '0.2s' },
+    { kind: 'bow', top: '9%', left: '63%', size: 40, color: '#c62f3a', opacity: 0.85, r: '-6deg', delay: '1.35s' },
+    { kind: 'star', top: '80%', left: '29%', size: 28, color: '#e2b25a', opacity: 0.95, r: '0deg', delay: '0.75s' },
+  ],
+  verano: [
+    { kind: 'sun', top: '14%', left: '9%', size: 58, color: '#f59e0b', opacity: 0.9, r: '-8deg', delay: '0s' },
+    { kind: 'wave', top: '66%', left: '8%', size: 56, color: '#2ea8a0', opacity: 0.82, r: '6deg', delay: '0.5s' },
+    { kind: 'palm', top: '18%', left: '84%', size: 56, color: '#2f9e6f', opacity: 0.85, r: '10deg', delay: '0.9s' },
+    { kind: 'sun', top: '70%', left: '86%', size: 40, color: '#f97360', opacity: 0.85, r: '0deg', delay: '0.3s' },
+    { kind: 'star', top: '12%', left: '65%', size: 30, color: '#f6c453', opacity: 0.95, r: '12deg', delay: '1.2s' },
+    { kind: 'wave', top: '79%', left: '28%', size: 44, color: '#4fbdb6', opacity: 0.78, r: '-4deg', delay: '0.7s' },
+  ],
+  otono: [
+    { kind: 'leaf', top: '16%', left: '10%', size: 54, color: '#c2410c', opacity: 0.88, r: '-16deg', delay: '0s' },
+    { kind: 'acorn', top: '64%', left: '9%', size: 48, color: '#8a4b22', opacity: 0.88, r: '10deg', delay: '0.5s' },
+    { kind: 'leaf', top: '20%', left: '85%', size: 56, color: '#d97736', opacity: 0.9, r: '18deg', delay: '0.9s' },
+    { kind: 'leaf', top: '72%', left: '86%', size: 42, color: '#e0a44b', opacity: 0.86, r: '-10deg', delay: '0.2s' },
+    { kind: 'acorn', top: '11%', left: '64%', size: 36, color: '#9a3412', opacity: 0.8, r: '-8deg', delay: '1.2s' },
+    { kind: 'leaf', top: '80%', left: '28%', size: 38, color: '#b85624', opacity: 0.82, r: '14deg', delay: '0.7s' },
+  ],
+  invierno: [
+    { kind: 'flake', top: '16%', left: '10%', size: 54, color: '#2b5ea7', opacity: 0.72, r: '-12deg', delay: '0s' },
+    { kind: 'ice', top: '63%', left: '9%', size: 46, color: '#3b82f6', opacity: 0.78, r: '8deg', delay: '0.5s' },
+    { kind: 'flake', top: '20%', left: '85%', size: 58, color: '#60a5fa', opacity: 0.85, r: '15deg', delay: '1s' },
+    { kind: 'ice', top: '72%', left: '87%', size: 40, color: '#1d4ed8', opacity: 0.68, r: '-8deg', delay: '0.3s' },
+    { kind: 'star', top: '10%', left: '64%', size: 32, color: '#93c5fd', opacity: 0.95, r: '0deg', delay: '1.3s' },
+    { kind: 'flake', top: '79%', left: '28%', size: 38, color: '#3b82f6', opacity: 0.75, r: '10deg', delay: '0.75s' },
+  ],
+  primavera: [
+    { kind: 'flower', top: '15%', left: '10%', size: 54, color: '#e86893', opacity: 0.9, r: '-10deg', delay: '0s' },
+    { kind: 'butterfly', top: '62%', left: '9%', size: 52, color: '#9f7aea', opacity: 0.88, r: '12deg', delay: '0.5s' },
+    { kind: 'flower', top: '19%', left: '85%', size: 56, color: '#f48fb1', opacity: 0.92, r: '14deg', delay: '0.9s' },
+    { kind: 'butterfly', top: '71%', left: '86%', size: 44, color: '#48bb78', opacity: 0.85, r: '-12deg', delay: '0.3s' },
+    { kind: 'flower', top: '11%', left: '64%', size: 38, color: '#c7b6f2', opacity: 0.9, r: '-6deg', delay: '1.2s' },
+    { kind: 'star', top: '80%', left: '29%', size: 30, color: '#f6c453', opacity: 0.92, r: '0deg', delay: '0.7s' },
+  ],
+};
+
+const SEASON_HERO_GLOW: Record<SeasonTheme, string> = {
+  navidad: 'radial-gradient(circle, rgba(244,167,185,0.55) 0%, rgba(191,230,211,0.35) 45%, transparent 72%)',
+  verano: 'radial-gradient(circle, rgba(246,196,83,0.55) 0%, rgba(249,115,96,0.32) 45%, transparent 72%)',
+  otono: 'radial-gradient(circle, rgba(227,154,84,0.52) 0%, rgba(184,86,36,0.28) 45%, transparent 72%)',
+  invierno: 'radial-gradient(circle, rgba(147,197,253,0.52) 0%, rgba(191,219,254,0.35) 45%, transparent 72%)',
+  primavera: 'radial-gradient(circle, rgba(244,143,177,0.52) 0%, rgba(134,212,168,0.35) 45%, transparent 72%)',
+};
 
 function OrnamentGlyph({ kind }: { kind: OrnamentKind }) {
+  if (kind === 'sun') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+        <circle cx="24" cy="24" r="9" fill="currentColor" fillOpacity="0.22" />
+        <path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M37.5 10.5l-4.2 4.2M14.7 33.3l-4.2 4.2" />
+      </svg>
+    );
+  }
+
+  if (kind === 'wave') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
+        <path d="M4 20c5-6 11-6 16 0s11 6 16 0 8-4 8-4" />
+        <path d="M4 31c5-6 11-6 16 0s11 6 16 0 8-4 8-4" opacity="0.65" />
+      </svg>
+    );
+  }
+
+  if (kind === 'palm') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M24 42c0-10 2-17 4-22" />
+        <path d="M28 20c-8-6-16-4-20 2 7-1 13 0 20-2Z" fill="currentColor" fillOpacity="0.25" />
+        <path d="M28 20c6-8 14-7 17-1-6-1-11 1-17 1Z" fill="currentColor" fillOpacity="0.25" />
+        <path d="M28 20c-3-9 2-15 8-16-3 5-5 10-8 16Z" fill="currentColor" fillOpacity="0.25" />
+      </svg>
+    );
+  }
+
+  if (kind === 'leaf') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
+        <path
+          d="M24 6 L29 17 L41 15 L33 25 L39 34 L27 33 L24 42 L21 33 L9 34 L15 25 L7 15 L19 17 Z"
+          fill="currentColor"
+          fillOpacity="0.24"
+        />
+        <path d="M24 14v28" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (kind === 'acorn') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+        <path d="M24 7v5" />
+        <path d="M12 19c0-5 5.4-8 12-8s12 3 12 8H12Z" fill="currentColor" fillOpacity="0.35" />
+        <path d="M15 19v8c0 6.5 4 11 9 14 5-3 9-7.5 9-14v-8" fill="currentColor" fillOpacity="0.16" />
+      </svg>
+    );
+  }
+
+  if (kind === 'ice') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
+        <polygon points="24,5 36,24 24,43 12,24" fill="currentColor" fillOpacity="0.2" />
+        <path d="M24 5v38M12 24h24" opacity="0.6" />
+      </svg>
+    );
+  }
+
+  if (kind === 'flower') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="24" cy="14" r="6" fill="currentColor" fillOpacity="0.26" />
+        <circle cx="34" cy="24" r="6" fill="currentColor" fillOpacity="0.26" />
+        <circle cx="24" cy="34" r="6" fill="currentColor" fillOpacity="0.26" />
+        <circle cx="14" cy="24" r="6" fill="currentColor" fillOpacity="0.26" />
+        <circle cx="24" cy="24" r="5" fill="#f6c453" stroke="currentColor" />
+      </svg>
+    );
+  }
+
+  if (kind === 'butterfly') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M24 14v22" />
+        <path d="M24 22c-6-9-16-9-16-1 0 6 7 8 16 4" fill="currentColor" fillOpacity="0.24" />
+        <path d="M24 22c6-9 16-9 16-1 0 6-7 8-16 4" fill="currentColor" fillOpacity="0.24" />
+        <path d="M24 26c-5 2-11 7-9 12 2 4 8 1 9-6" fill="currentColor" fillOpacity="0.18" />
+        <path d="M24 26c5 2 11 7 9 12-2 4-8 1-9-6" fill="currentColor" fillOpacity="0.18" />
+      </svg>
+    );
+  }
+
   if (kind === 'flake') {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
@@ -80,6 +223,8 @@ function OrnamentGlyph({ kind }: { kind: OrnamentKind }) {
 }
 
 export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoProps) {
+  const season = getSeasonPreset(siteConfig.theme.season);
+  const ornaments = SEASON_ORNAMENTS[season.id];
   const contentRef = useRef<HTMLDivElement | null>(null);
   const ringARef = useRef<HTMLDivElement | null>(null);
   const ringBRef = useRef<HTMLDivElement | null>(null);
@@ -126,13 +271,16 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
       style={{ color: 'var(--paper-ink)' }}
     >
       {/* Velo crema para suavizar las rayas */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[#fbf3e4]/55" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full blur-[110px] opacity-60"
+        className="absolute inset-0 opacity-55"
+        style={{ backgroundColor: 'var(--paper)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full blur-[110px] opacity-65"
         style={{
-          background:
-            'radial-gradient(circle, rgba(244,167,185,0.55) 0%, rgba(191,230,211,0.35) 45%, transparent 72%)',
+          background: SEASON_HERO_GLOW[season.id],
         }}
       />
       <div
@@ -147,8 +295,8 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
       {/* Nieve suave */}
       <Snowfall count={30} color="rgba(255,255,255,0.95)" />
 
-      {/* Ornamentos flotantes */}
-      {ORNAMENTS.map((o, i) => (
+      {/* Ornamentos flotantes de la estación */}
+      {ornaments.map((o, i) => (
         <span
           key={i}
           aria-hidden="true"
@@ -179,18 +327,23 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
         style={{ willChange: 'transform, opacity' }}
       >
         <div className="relative flex items-center justify-center mb-6">
-          {/* Aros de dulce */}
+          {/* Aros decorativos adaptados a cada estación */}
           <div
             ref={ringARef}
             aria-hidden="true"
-            className="pointer-events-none absolute w-72 h-72 sm:w-[22rem] sm:h-[22rem] rounded-full border-[3px] border-dashed border-[#5a2e1a]/25"
+            className="pointer-events-none absolute w-72 h-72 sm:w-[22rem] sm:h-[22rem] rounded-full border-[3px] border-dashed opacity-35"
+            style={{ borderColor: 'var(--olive)' }}
           />
           <div
             ref={ringBRef}
             aria-hidden="true"
-            className="pointer-events-none absolute w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full border-2 border-[#f4a7b9]/70"
+            className="pointer-events-none absolute w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full border-2 opacity-80"
+            style={{ borderColor: 'var(--season-badge, var(--accent))' }}
           />
-          <div className="pointer-events-none absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-[#5a2e1a]/10" />
+          <div
+            className="pointer-events-none absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border opacity-20"
+            style={{ borderColor: 'var(--olive)' }}
+          />
           <div className="hero-coin-scaler">
             <div className={instant ? undefined : ready ? 'animate-pop-in' : 'opacity-0'}>
               <CoinLogo size="lg" />
@@ -204,7 +357,10 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
           }`}
         >
           <HollyAccent className="w-10 h-6" />
-          <p className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#c62f3a] text-white text-[11px] font-bold tracking-[0.24em] uppercase shadow-lg shadow-[#c62f3a]/25 border border-[#ffd76a]/45">
+          <p
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-white text-[11px] font-bold tracking-[0.24em] uppercase shadow-lg border border-white/30"
+            style={{ backgroundColor: 'var(--season-badge, #c62f3a)' }}
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-[#ffd76a]" />
             {siteConfig.hero.eyebrow}
             <span className="w-1.5 h-1.5 rounded-full bg-[#ffd76a]" />
@@ -227,7 +383,8 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
         >
           <a
             href="#product-0"
-            className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#5a2e1a] text-[#fbf3e4] hover:bg-[#3d1d10] hover:-translate-y-1 hover:shadow-xl hover:shadow-[#5a2e1a]/35 active:translate-y-0 active:scale-[0.97] transition-all duration-300 shadow-lg shadow-[#5a2e1a]/30"
+            style={{ backgroundColor: 'var(--olive)' }}
+            className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-[#fbf3e4] hover:brightness-90 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 active:scale-[0.97] transition-all duration-300 shadow-lg"
           >
             <span>{siteConfig.hero.ctaLabel}</span>
             <svg
@@ -253,7 +410,10 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
       {/* Barra inferior */}
       <div className="relative z-10 max-w-7xl mx-auto w-full flex items-end justify-between gap-4 pt-4">
         <div className="hidden sm:block rounded-2xl overflow-hidden border border-[#5a2e1a]/15 bg-white/90 shadow-md transition-transform duration-500 hover:-translate-y-0.5">
-          <div className="px-3 py-1 bg-[#c62f3a] text-white text-[10px] font-extrabold tracking-[0.2em] uppercase flex items-center gap-1.5">
+          <div
+            className="px-3 py-1 text-white text-[10px] font-extrabold tracking-[0.2em] uppercase flex items-center gap-1.5"
+            style={{ backgroundColor: 'var(--season-badge, #c62f3a)' }}
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             {siteConfig.hero.statusTitle}
           </div>
@@ -280,7 +440,8 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
         <button
           type="button"
           onClick={onSwitchCompact}
-          className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#f4a7b9] text-[#3d1d10] text-[10px] font-extrabold tracking-[0.18em] uppercase shadow-md hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-300 cursor-pointer"
+          style={{ backgroundColor: 'var(--accent)', color: 'var(--paper-ink)' }}
+          className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[10px] font-extrabold tracking-[0.18em] uppercase shadow-md hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-300 cursor-pointer"
         >
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
             <rect x="3" y="3" width="7" height="7" rx="1.6" />

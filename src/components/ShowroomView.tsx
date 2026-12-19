@@ -124,14 +124,20 @@ export function ShowroomView({
     activeIndex >= 0 ? ((activeIndex + 1) / products.length) * 100 : 0;
 
   return (
-    <div ref={showroomRef} id="view-scroll" className="relative bg-[#2a140b] text-[#fbf3e4]">
-      <DripDivider color="#2a140b" background="#fbf3e4" />
+    <div
+      ref={showroomRef}
+      id="view-scroll"
+      className="relative bg-[var(--olive-deep)] text-[#fbf3e4] transition-colors duration-300"
+    >
+      <DripDivider color="var(--olive-deep)" background="var(--paper)" />
       <div className="relative text-center px-6 pt-10 pb-4">
         <Snowfall count={18} />
-        <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#f4a7b9]">Menú de temporada</p>
+        <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-[var(--accent)]">
+          {siteConfig.hero.eyebrow}
+        </p>
         <h2 className="mt-2 leading-none">
           <span className="font-editorial italic text-4xl sm:text-6xl text-[#fbf3e4]">Nuestras </span>
-          <span className="font-display text-4xl sm:text-6xl font-bold uppercase text-[#f4a7b9]">delicias</span>
+          <span className="font-display text-4xl sm:text-6xl font-bold uppercase text-[var(--accent)]">delicias</span>
         </h2>
       </div>
       {/* Indicador lateral de progreso (desktop) */}
@@ -139,7 +145,7 @@ export function ShowroomView({
         <nav
           id="scroll-dots"
           aria-label="Navegación rápida de productos"
-          className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 p-2.5 rounded-full border border-[#f6efe6]/15 bg-[#1c1410]/85 backdrop-blur-md shadow-lg"
+          className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 p-2.5 rounded-full border border-[#f6efe6]/15 bg-[var(--bg-elevated)]/90 backdrop-blur-md shadow-lg"
         >
         <a
           href="#hero-section"
@@ -173,7 +179,7 @@ export function ShowroomView({
 
       {/* Píldora flotante inferior con progreso */}
       {activeProduct && centerInShowroom && (
-        <div className="fixed bottom-5 left-5 z-30 hidden lg:flex items-center gap-3 px-4 py-2.5 rounded-xl border border-[#f6efe6]/15 bg-[#3d1d10]/90 backdrop-blur-md shadow-xl animate-fade-in">
+        <div className="fixed bottom-5 left-5 z-30 hidden lg:flex items-center gap-3 px-4 py-2.5 rounded-xl border border-[#f6efe6]/15 bg-[var(--bg-elevated)]/95 backdrop-blur-md shadow-xl animate-fade-in">
           <span className="font-display text-xs font-bold tracking-[0.18em] text-[var(--accent)]">
             {activeProduct.indexLabel} / {String(products.length).padStart(2, '0')}
           </span>
@@ -284,7 +290,7 @@ export function ShowroomView({
                     <button
                       type="button"
                       onClick={() => onOpenProduct(product)}
-                      className="chamfer-card shine-hover relative w-full aspect-[5/4] sm:aspect-square block rounded-lg border border-[#f6efe6]/20 bg-[#3d1d10] overflow-hidden p-4 sm:p-10 transition-all duration-500 hover:border-[var(--accent)]/70 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,0.45)] cursor-pointer focus:outline-none shadow-xl"
+                      className="chamfer-card shine-hover relative w-full aspect-[5/4] sm:aspect-square block rounded-lg border border-[#f6efe6]/20 bg-[var(--bg-elevated)] overflow-hidden p-4 sm:p-10 transition-all duration-500 hover:border-[var(--accent)]/70 hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(0,0,0,0.45)] cursor-pointer focus:outline-none shadow-xl"
                       aria-label={`Ver detalles de ${product.name}`}
                     >
                       <span className="absolute top-5 left-5 font-display text-xs font-bold tracking-[0.22em] text-white/45">
@@ -325,7 +331,7 @@ export function ShowroomView({
                             );
                           }}
                           aria-label={`Foto anterior de ${product.name}`}
-                          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-md bg-[#2a140b]/85 border border-[#f6efe6]/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-md bg-[var(--olive-deep)]/85 border border-[#f6efe6]/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
                         >
                           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                             <path d="m15 18-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -339,7 +345,7 @@ export function ShowroomView({
                             setProductPhoto(product.id, (activePhotoIdx + 1) % photos.length);
                           }}
                           aria-label={`Foto siguiente de ${product.name}`}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-md bg-[#2a140b]/85 border border-[#f6efe6]/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-md bg-[var(--olive-deep)]/85 border border-[#f6efe6]/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
                         >
                           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                             <path d="m9 18 6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />

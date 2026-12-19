@@ -49,10 +49,12 @@ export function Navbar({
 
   return (
     <header
+      style={{
+        backgroundColor: isLightBar ? 'var(--paper)' : 'var(--olive-deep)',
+        color: isLightBar ? 'var(--paper-ink)' : '#faf4ec',
+      }}
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 md:backdrop-blur-md border-b ${
-        isLightBar
-          ? 'bg-[#fbf3e4]/95 md:bg-[#fbf3e4]/88 border-[#5a2e1a]/12 text-[#3d1d10]'
-          : 'bg-[#2a140b]/95 md:bg-[#2a140b]/88 border-[#fbf3e4]/12 text-[#fbf3e4]'
+        isLightBar ? 'border-[#5a2e1a]/12' : 'border-white/12'
       } ${scrolled ? 'shadow-md md:shadow-[0_14px_40px_rgba(0,0,0,0.16)]' : 'shadow-none'}`}
     >
       {/* Cinta fina de bastón de caramelo navideño */}

@@ -39,7 +39,7 @@ export function ProductPage({
   const related = products.filter((item) => item.id !== product.id).slice(0, 3);
 
   return (
-    <div className="relative min-h-screen bg-[#2a140b] text-[#fbf3e4] pb-20">
+    <div className="relative min-h-screen bg-[var(--olive-deep)] text-[#fbf3e4] pb-20 transition-colors duration-300">
       <TopoBackdrop strokeColor="#f6efe6" opacity={0.05} />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24">
@@ -79,7 +79,7 @@ export function ProductPage({
         {/* Producto */}
         <div className="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start animate-fade-up">
           <div className="relative lg:col-span-5 max-w-[360px] lg:max-w-none mx-auto w-full">
-            <div className="relative aspect-[4/3] rounded-lg border border-[#f6efe6]/15 bg-[#3d1d10] overflow-hidden p-5 sm:p-7 shadow-xl">
+            <div className="relative aspect-[4/3] rounded-lg border border-[#f6efe6]/15 bg-[var(--bg-elevated)] overflow-hidden p-5 sm:p-7 shadow-xl">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"

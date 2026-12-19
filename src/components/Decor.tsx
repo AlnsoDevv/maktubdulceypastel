@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { siteConfig } from '../config/site.config';
+import { getSeasonPreset, type SeasonTheme } from '../config/seasons';
 
 interface SnowfallProps {
   count?: number;
@@ -7,8 +8,24 @@ interface SnowfallProps {
   color?: string;
 }
 
-/** Copos de nieve cayendo suavemente (en celular reduce la cantidad para mantener 60fps). */
-export function Snowfall({ count = 32, className = '', color = '#fff' }: SnowfallProps) {
+const SEASON_PARTICLE_PALETTE: Record<SeasonTheme, string[]> = {
+  navidad: ['#ffffff', '#fff7e6', '#ffd76a'],
+  verano: ['#f6c453', '#f97360', '#4fbdb6', '#ffe082'],
+  otono: ['#d97736', '#c2410c', '#e0a44b', '#9a3412'],
+  invierno: ['#ffffff', '#dbeafe', '#93c5fd', '#e0f2fe'],
+  primavera: ['#f48fb1', '#fbcfe8', '#86d4a8', '#c7b6f2'],
+};
+
+const SEASON_PARTICLE_SHAPES: Record<SeasonTheme, string[]> = {
+  navidad: ['❄', '•', '✦'],
+  verano: ['☀', '✦', '•'],
+  otono: ['🍂', '🍁', '•'],
+  invierno: ['❄', '❅', '•'],
+  primavera: ['✿', '❀', '•'],
+};
+
+/** Partículas estacionales suaves (en celular se desactivan para mantener 60fps). */
+export function Snowfall({ count = 32, className = '' }: SnowfallProps) {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
   );
@@ -21,24 +38,26 @@ export function Snowfall({ count = 32, className = '', color = '#fff' }: Snowfal
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  const season = getSeasonPreset(siteConfig.theme.season);
   const effectiveCount = isMobile ? Math.min(count, 10) : count;
 
-  const flakes = useMemo(
-    () =>
-      Array.from({ length: effectiveCount }).map((_, i) => ({
-        id: i,
-        left: (i * 37.3) % 100,
-        size: 8 + ((i * 7) % 12),
-        duration: 11 + ((i * 3) % 10),
-        delay: -((i * 2.7) % 18),
-        drift: (((i * 19) % 100) - 50) * 1.4,
-        opacity: 0.35 + ((i * 11) % 45) / 100,
-        char: i % 3 === 0 ? '❄' : '•',
-      })),
-    [effectiveCount]
-  );
+  const flakes = useMemo(() => {
+    const palette = SEASON_PARTICLE_PALETTE[season.id];
+    const shapes = SEASON_PARTICLE_SHAPES[season.id];
+    return Array.from({ length: effectiveCount }).map((_, i) => ({
+      id: i,
+      left: (i * 37.3) % 100,
+      size: 10 + ((i * 7) % 12),
+      duration: 11 + ((i * 3) % 10),
+      delay: -((i * 2.7) % 18),
+      drift: (((i * 19) % 100) - 50) * 1.4,
+      opacity: 0.45 + ((i * 11) % 45) / 100,
+      char: shapes[i % shapes.length],
+      color: palette[i % palette.length],
+    }));
+  }, [effectiveCount, season.id]);
 
-  // En celular se desactiva completamente la nieve para máxima fluidez
+  // En celular se desactiva completamente para máxima fluidez
   if (!siteConfig.features.enableSnow || isMobile) return null;
 
   return (
@@ -54,7 +73,7 @@ export function Snowfall({ count = 32, className = '', color = '#fff' }: Snowfal
             {
               left: `${f.left}%`,
               fontSize: `${f.size}px`,
-              color,
+              color: f.color,
               opacity: f.opacity,
               animationDuration: `${f.duration}s`,
               animationDelay: `${f.delay}s`,
@@ -69,8 +88,138 @@ export function Snowfall({ count = 32, className = '', color = '#fff' }: Snowfal
   );
 }
 
-/** Guirnalda de luces navideñas cálidas colgando suavemente */
+/**
+ * Guirnalda superior colgante adaptada a cada estación del año (solo escritorio):
+ * - Navidad: luces navideñas cálidas
+ * - Verano: banderines festivos de sol, coral y turquesa
+ * - Otoño: rama colgante con hojas de otoño en tonos ámbar y terracota
+ * - Invierno: guirnalda de cristales de escarcha y estrellas celestes
+ * - Primavera: enredadera floral con margaritas y hojas verdes
+ */
 export function ChristmasLights({ className = '' }: { className?: string }) {
+  const season = getSeasonPreset(siteConfig.theme.season);
+
+  // VERANO: Banderines veraniegos
+  if (season.id === 'verano') {
+    const flags = Array.from({ length: 18 }).map((_, i) => {
+      const colors = ['#f97360', '#f6c453', '#4fbdb6', '#ffb47b'];
+      return { x: i * 82 + 12, color: colors[i % colors.length] };
+    });
+    return (
+      <div aria-hidden="true" className={`hidden md:block pointer-events-none w-full overflow-hidden select-none ${className}`}>
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="w-full h-9 sm:h-11">
+          <path d="M0 6 Q360 20 720 8 T1440 8" fill="none" stroke="#b4693a" strokeWidth="2" opacity="0.7" />
+          {flags.map((f, idx) => (
+            <polygon
+              key={idx}
+              points={`${f.x},10 ${f.x + 56},10 ${f.x + 28},39`}
+              fill={f.color}
+              opacity="0.92"
+            />
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  // OTOÑO: Guirnalda de hojas otoñales
+  if (season.id === 'otono') {
+    const leaves = Array.from({ length: 16 }).map((_, i) => {
+      const colors = ['#d97736', '#b85624', '#e0a44b', '#9a3412'];
+      return { x: i * 90 + 40, y: 18 + (i % 3) * 6, color: colors[i % colors.length], rot: (i % 2 === 0 ? -18 : 20) };
+    });
+    return (
+      <div aria-hidden="true" className={`hidden md:block pointer-events-none w-full overflow-hidden select-none ${className}`}>
+        <svg viewBox="0 0 1440 52" preserveAspectRatio="none" className="w-full h-10 sm:h-11">
+          <path
+            d="M0 10 Q180 28 360 14 T720 16 T1080 14 T1440 12"
+            fill="none"
+            stroke="#5a2e1a"
+            strokeWidth="2.4"
+            opacity="0.85"
+          />
+          {leaves.map((l, idx) => (
+            <g key={idx} transform={`translate(${l.x}, ${l.y}) rotate(${l.rot})`}>
+              <path
+                d="M0 -2 C9 2, 11 13, 0 21 C-11 13, -9 2, 0 -2 Z"
+                fill={l.color}
+                opacity="0.92"
+              />
+              <path d="M0 0 L0 18" stroke="#4a1d0b" strokeWidth="1.2" opacity="0.6" />
+            </g>
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  // INVIERNO: Guirnalda de escarcha y cristales de hielo
+  if (season.id === 'invierno') {
+    const crystals = Array.from({ length: 16 }).map((_, i) => ({
+      x: i * 90 + 45,
+      y: 22 + (i % 2) * 10,
+      color: i % 2 === 0 ? '#dbeafe' : '#93c5fd',
+      delay: `${(i % 5) * 0.3}s`,
+    }));
+    return (
+      <div aria-hidden="true" className={`hidden md:block pointer-events-none w-full overflow-hidden select-none ${className}`}>
+        <svg viewBox="0 0 1440 54" preserveAspectRatio="none" className="w-full h-10 sm:h-11">
+          <path
+            d="M0 8 Q180 26 360 12 T720 14 T1080 12 T1440 10"
+            fill="none"
+            stroke="#60a5fa"
+            strokeWidth="1.8"
+            opacity="0.65"
+          />
+          {crystals.map((c, idx) => (
+            <g key={idx}>
+              <line x1={c.x} y1="12" x2={c.x} y2={c.y} stroke="#93c5fd" strokeWidth="1.2" opacity="0.6" />
+              <polygon
+                points={`${c.x},${c.y - 7} ${c.x + 6},${c.y} ${c.x},${c.y + 9} ${c.x - 6},${c.y}`}
+                fill={c.color}
+                className="bulb-core"
+                style={{ animationDelay: c.delay }}
+              />
+            </g>
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  // PRIMAVERA: Enredadera floral con flores pastel y hojitas
+  if (season.id === 'primavera') {
+    const flowers = Array.from({ length: 16 }).map((_, i) => {
+      const colors = ['#f48fb1', '#fbcfe8', '#c7b6f2', '#fde68a'];
+      return { x: i * 90 + 45, y: 20 + (i % 3) * 5, color: colors[i % colors.length] };
+    });
+    return (
+      <div aria-hidden="true" className={`hidden md:block pointer-events-none w-full overflow-hidden select-none ${className}`}>
+        <svg viewBox="0 0 1440 52" preserveAspectRatio="none" className="w-full h-10 sm:h-11">
+          <path
+            d="M0 10 Q180 30 360 14 T720 18 T1080 14 T1440 12"
+            fill="none"
+            stroke="#4d9b6f"
+            strokeWidth="2.2"
+            opacity="0.8"
+          />
+          {flowers.map((f, idx) => (
+            <g key={idx} transform={`translate(${f.x}, ${f.y})`}>
+              <ellipse cx="-10" cy="-2" rx="7" ry="3.5" fill="#68bd8c" transform="rotate(-25)" />
+              <ellipse cx="10" cy="-2" rx="7" ry="3.5" fill="#68bd8c" transform="rotate(25)" />
+              <circle cx="0" cy="-6" r="4.5" fill={f.color} />
+              <circle cx="6" cy="0" r="4.5" fill={f.color} />
+              <circle cx="0" cy="6" r="4.5" fill={f.color} />
+              <circle cx="-6" cy="0" r="4.5" fill={f.color} />
+              <circle cx="0" cy="0" r="3" fill="#f6c453" />
+            </g>
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  // NAVIDAD: Luces navideñas cálidas
   const bulbs = [
     { x: 45, y: 20, color: '#ffd76a', delay: '0s' },
     { x: 125, y: 31, color: '#e64852', delay: '0.4s' },
@@ -94,7 +243,6 @@ export function ChristmasLights({ className = '' }: { className?: string }) {
   return (
     <div aria-hidden="true" className={`hidden md:block pointer-events-none w-full overflow-hidden select-none ${className}`}>
       <svg viewBox="0 0 1440 54" preserveAspectRatio="none" className="w-full h-10 sm:h-12">
-        {/* Cable oscuro de pino */}
         <path
           d="M0 10 Q140 40 295 16 T550 18 T805 20 T1060 16 T1315 20 T1440 12"
           fill="none"
@@ -104,9 +252,7 @@ export function ChristmasLights({ className = '' }: { className?: string }) {
         />
         {bulbs.map((b, idx) => (
           <g key={idx}>
-            {/* Casquillo */}
             <rect x={b.x - 3} y={b.y - 4} width="6" height="5" rx="1.5" fill="#2f5a3d" />
-            {/* Halo luminoso */}
             <circle
               cx={b.x}
               cy={b.y + 7}
@@ -115,7 +261,6 @@ export function ChristmasLights({ className = '' }: { className?: string }) {
               className="bulb-glow"
               style={{ animationDelay: b.delay }}
             />
-            {/* Bombilla */}
             <ellipse
               cx={b.x}
               cy={b.y + 7}
@@ -132,8 +277,68 @@ export function ChristmasLights({ className = '' }: { className?: string }) {
   );
 }
 
-/** Ramita de acebo con bayas rojas (como en el logo de Maktub) */
+/** Adorno lateral del badge principal, adaptado a cada estación del año */
 export function HollyAccent({ className = 'w-12 h-8' }: { className?: string }) {
+  const season = getSeasonPreset(siteConfig.theme.season);
+
+  if (season.id === 'verano') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+        <circle cx="24" cy="24" r="10" fill="#f6c453" stroke="#e25b45" strokeWidth="2" />
+        <path
+          d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M37.5 10.5l-4.2 4.2M14.7 33.3l-4.2 4.2"
+          stroke="#e25b45"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (season.id === 'otono') {
+    return (
+      <svg viewBox="0 0 60 48" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M30 6 L35 18 L48 16 L39 26 L46 36 L33 34 L30 43 L27 34 L14 36 L21 26 L12 16 L25 18 Z"
+          fill="#d97736"
+          stroke="#8a3512"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        <path d="M30 14 L30 42" stroke="#8a3512" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (season.id === 'invierno') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+        <path
+          d="M24 6v36M8.4 15l31.2 18M39.6 15 8.4 33"
+          stroke="#2b5ea7"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <circle cx="24" cy="24" r="4" fill="#93c5fd" stroke="#2b5ea7" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+
+  if (season.id === 'primavera') {
+    return (
+      <svg viewBox="0 0 56 48" fill="none" className={className} aria-hidden="true">
+        <ellipse cx="14" cy="30" rx="9" ry="4.5" fill="#68bd8c" transform="rotate(-20 14 30)" />
+        <ellipse cx="42" cy="30" rx="9" ry="4.5" fill="#68bd8c" transform="rotate(20 42 30)" />
+        <circle cx="28" cy="14" r="6" fill="#f48fb1" />
+        <circle cx="36" cy="22" r="6" fill="#f48fb1" />
+        <circle cx="28" cy="30" r="6" fill="#f48fb1" />
+        <circle cx="20" cy="22" r="6" fill="#f48fb1" />
+        <circle cx="28" cy="22" r="4.5" fill="#f6c453" />
+      </svg>
+    );
+  }
+
+  // Navidad: acebo tradicional
   return (
     <svg viewBox="0 0 80 50" fill="none" className={className} aria-hidden="true">
       <path d="M38 28 Q22 10 6 18 Q16 26 12 36 Q26 32 38 28 Z" fill="#2f7a4a" stroke="#1e5130" strokeWidth="1.5" />
@@ -148,91 +353,31 @@ export function HollyAccent({ className = 'w-12 h-8' }: { className?: string }) 
   );
 }
 
-/** Cuenta regresiva en vivo hacia Navidad (25 de diciembre) */
-export function ChristmasCountdown() {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, mins: 0, isChristmas: false });
-
-  useEffect(() => {
-    const compute = () => {
-      const now = new Date();
-      let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
-      if (now.getMonth() === 11 && now.getDate() === 25) {
-        setTimeLeft({ days: 0, hours: 0, mins: 0, isChristmas: true });
-        return;
-      }
-      if (now > target) {
-        target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
-      }
-      const diff = target.getTime() - now.getTime();
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      setTimeLeft({ days, hours, mins, isChristmas: false });
-    };
-
-    compute();
-    const id = window.setInterval(compute, 30000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  if (timeLeft.isChristmas) {
-    return (
-      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#c62f3a] text-[#fbf3e4] text-xs font-extrabold tracking-[0.2em] uppercase shadow-md">
-        <span>🎄</span>
-        <span>¡Feliz Navidad!</span>
-      </div>
-    );
-  }
-
-  return (
-    <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border border-[#c62f3a]/25 bg-[#fffaf3]/90 backdrop-blur-sm shadow-sm text-[#3d1d10]">
-      <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c62f3a]">
-        🎄 Faltan
-      </span>
-      <div className="flex items-center gap-1.5 font-display text-sm sm:text-base font-bold">
-        <span className="px-2 py-0.5 rounded-md bg-[#3d1d10] text-[#ffd76a]">
-          {timeLeft.days}d
-        </span>
-        <span className="px-2 py-0.5 rounded-md bg-[#3d1d10] text-[#fbf3e4]">
-          {String(timeLeft.hours).padStart(2, '0')}h
-        </span>
-        <span className="px-2 py-0.5 rounded-md bg-[#3d1d10] text-[#f4a7b9]">
-          {String(timeLeft.mins).padStart(2, '0')}m
-        </span>
-      </div>
-      <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-[#3d1d10]/70">
-        para Navidad
-      </span>
-    </div>
-  );
-}
-
-interface DripDividerProps {
+/** Separador orgánico estilo chocolate derretido entre portada y vitrina */
+export function DripDivider({
+  color = '#2a140b',
+  background = '#fbf3e4',
+}: {
   color?: string;
   background?: string;
-}
-
-/** Divisor de chocolate derritiéndose entre secciones (como la "M" del logo). */
-export function DripDivider({ color = '#5a2e1a', background = 'transparent' }: DripDividerProps) {
-  const drips = [
-    { x: 60, h: 40 }, { x: 150, h: 85 }, { x: 240, h: 30 }, { x: 330, h: 110 },
-    { x: 430, h: 50 }, { x: 520, h: 95 }, { x: 610, h: 35 }, { x: 700, h: 120 },
-    { x: 800, h: 45 }, { x: 890, h: 80 }, { x: 980, h: 30 }, { x: 1070, h: 100 },
-    { x: 1160, h: 55 }, { x: 1250, h: 90 }, { x: 1340, h: 40 },
-  ];
+}) {
   return (
-    <div aria-hidden="true" className="relative w-full leading-none" style={{ background }}>
-      <svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="drip-divider block w-full h-16 sm:h-24">
-        <rect x="0" y="0" width="1440" height="26" fill={color} />
-        {drips.map((d, i) => (
-          <path
-            key={i}
-            d={`M${d.x - 22} 20 Q${d.x - 18} ${d.h * 0.6} ${d.x - 10} ${d.h} A12 12 0 0 0 ${d.x + 10} ${d.h} Q${d.x + 18} ${d.h * 0.6} ${d.x + 22} 20 Z`}
-            fill={color}
-            style={{ animationDelay: `${(i % 5) * 0.12}s` }}
-          />
-        ))}
+    <div
+      aria-hidden="true"
+      className="drip-divider w-full overflow-hidden leading-none select-none"
+      style={{ backgroundColor: background }}
+    >
+      <svg
+        viewBox="0 0 1440 84"
+        preserveAspectRatio="none"
+        className="block w-full h-12 sm:h-16"
+      >
+        <path
+          d="M0 44 C80 44 100 12 160 12 C220 12 240 62 300 62 C360 62 380 22 450 22 C520 22 540 72 610 72 C680 72 700 18 770 18 C840 18 860 58 930 58 C1000 58 1030 14 1110 14 C1190 14 1210 66 1280 66 C1350 66 1380 28 1440 28 L1440 84 L0 84 Z"
+          fill={color}
+        />
       </svg>
     </div>
   );
 }
+

@@ -99,7 +99,7 @@ export function ExtraSections({ onOpenProduct: _onOpenProduct }: ExtraSectionsPr
                   idx % 2 === 0 ? 'reveal-left' : 'reveal-right'
                 }`}
               >
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#2b1e17] text-[var(--accent)] mb-4">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[var(--olive-deep)] text-[var(--accent)] mb-4">
                   {item.icon === 'shipping' && (
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
                       <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" strokeLinejoin="round" />

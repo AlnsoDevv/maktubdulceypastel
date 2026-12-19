@@ -15,3 +15,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Packs opcionales de pago (solo locales en tu PC, no se suben a GitHub)
+extras/
