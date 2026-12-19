@@ -29,11 +29,17 @@ function slugify(text: string): string {
  * - El token de GitHub vive únicamente en memoria RAM y se borra al cerrar la pestaña.
  * - Al terminar la reunión, este archivo y src/utils/githubPublisher.ts se eliminan por completo.
  */
+function isEditorUrl(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hash = window.location.hash.toLowerCase().replace(/\/+$/, '');
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  return hash === '#editar' || path === '/editar';
+}
+
 export function LiveEditorPanel({ onLiveChange }: LiveEditorPanelProps) {
-  const [isOpen, setIsOpen] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#editar'
-  );
+  const [isOpen, setIsOpen] = useState(isEditorUrl);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [hideLauncher, setHideLauncher] = useState(false);
   const [activeTab, setActiveTab] = useState<EditorTab>('brand');
   const [selectedProductIdx, setSelectedProductIdx] = useState(0);
 
@@ -52,10 +58,10 @@ export function LiveEditorPanel({ onLiveChange }: LiveEditorPanelProps) {
   const [statusText, setStatusText] = useState<string | null>(null);
   const [errorText, setErrorText] = useState<string | null>(null);
 
-  // Abrir/cerrar con #editar o Ctrl+Shift+E
+  // Abrir/cerrar con #editar, /editar o Ctrl+Shift+E
   useEffect(() => {
-    const onHash = () => {
-      if (window.location.hash === '#editar') {
+    const checkUrl = () => {
+      if (isEditorUrl()) {
         setIsOpen(true);
         setIsMinimized(false);
       }
@@ -67,10 +73,13 @@ export function LiveEditorPanel({ onLiveChange }: LiveEditorPanelProps) {
         setIsMinimized(false);
       }
     };
-    window.addEventListener('hashchange', onHash);
+    checkUrl();
+    window.addEventListener('hashchange', checkUrl);
+    window.addEventListener('popstate', checkUrl);
     window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('hashchange', checkUrl);
+      window.removeEventListener('popstate', checkUrl);
       window.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -109,7 +118,31 @@ export function LiveEditorPanel({ onLiveChange }: LiveEditorPanelProps) {
     return dataUrl;
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+    if (hideLauncher) return null;
+    return (
+      <div className="fixed bottom-4 left-4 z-[90] inline-flex items-center rounded-lg bg-[#11151c] text-white border border-white/20 shadow-2xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => {
+            setIsOpen(true);
+            setIsMinimized(false);
+          }}
+          className="px-3.5 py-2 text-[11px] font-bold tracking-wider uppercase hover:bg-[#1f2633] cursor-pointer"
+        >
+          Editar en vivo (Local)
+        </button>
+        <button
+          type="button"
+          onClick={() => setHideLauncher(true)}
+          title="Ocultar botón"
+          className="px-2 py-2 text-xs text-white/60 hover:text-white hover:bg-white/10 border-l border-white/15 cursor-pointer"
+        >
+          ×
+        </button>
+      </div>
+    );
+  }
 
   if (isMinimized) {
     return (

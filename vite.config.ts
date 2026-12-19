@@ -62,10 +62,10 @@ function localEditorSavePlugin(): Plugin {
           return;
         }
 
-        const chunks: Buffer[] = [];
+        const chunks: Uint8Array[] = [];
         let totalBytes = 0;
         const MAX_BODY_BYTES = 15 * 1024 * 1024; // 15 MB máx
-        req.on('data', (chunk: Buffer) => {
+        req.on('data', (chunk: Uint8Array) => {
           totalBytes += chunk.length;
           if (totalBytes <= MAX_BODY_BYTES) chunks.push(chunk);
         });
