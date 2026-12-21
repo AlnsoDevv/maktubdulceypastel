@@ -66,13 +66,13 @@ export function CartDrawer({
       ? `${siteConfig.commerce.whatsappGreeting}\n\n${items
           .map((item) => {
             const v = item.variant ? ` (${item.variant})` : '';
-            return `• ${item.qty}x ${item.name}${v} — ${siteConfig.commerce.currencySymbol}${(
+            return `• ${item.qty}x ${item.name}${v} (${siteConfig.commerce.currencySymbol}${item.price.toLocaleString('es-CL')} c/u) — ${siteConfig.commerce.currencySymbol}${(
               item.price * item.qty
             ).toLocaleString('es-CL')}`;
           })
           .join('\n')}\n\nModalidad: ${DELIVERY_LABELS[deliveryMethod]}\nTotal estimado: ${siteConfig.commerce.currencySymbol}${totalPrice.toLocaleString(
           'es-CL'
-        )} ${siteConfig.commerce.currencyCode}`
+        )} ${siteConfig.commerce.currencyCode}\n(Sujeto a confirmación con catálogo web oficial)`
       : '';
 
   return (

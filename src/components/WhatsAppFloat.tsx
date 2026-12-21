@@ -11,8 +11,9 @@ export function WhatsAppFloat({ cartCount, onOpenCart }: WhatsAppFloatProps) {
 
   if (!showCart && !showWa) return null;
 
+  const cleanPhone = siteConfig.commerce.whatsappPhone.replace(/\D/g, '');
   const consultMsg = `¡Hola ${siteConfig.brand.nameFirst}! Tengo una consulta sobre sus productos:`;
-  const waUrl = `https://wa.me/${siteConfig.commerce.whatsappPhone}?text=${encodeURIComponent(
+  const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
     consultMsg
   )}`;
 

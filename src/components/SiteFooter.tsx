@@ -58,7 +58,7 @@ export function SiteFooter() {
             </p>
 
             <a
-              href={`https://wa.me/${siteConfig.commerce.whatsappPhone}?text=${encodeURIComponent(
+              href={`https://wa.me/${siteConfig.commerce.whatsappPhone.replace(/\D/g, '')}?text=${encodeURIComponent(
                 siteConfig.commerce.whatsappGreeting
               )}`}
               target="_blank"

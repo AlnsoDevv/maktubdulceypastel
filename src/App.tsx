@@ -341,11 +341,13 @@ export default function App() {
   };
 
   const handleWhatsAppDirect = (product: Product, variantName?: string) => {
+    const cleanPhone = siteConfig.commerce.whatsappPhone.replace(/\D/g, '');
+    if (!cleanPhone) return;
     const chosen = variantName || product.variants?.[0]?.name;
     const variantPart = chosen ? ` (${chosen})` : '';
-    const text = `${siteConfig.commerce.whatsappGreeting}\n\n• ${product.name}${variantPart} — ${siteConfig.commerce.currencySymbol}${product.price.toLocaleString('es-CL')} ${siteConfig.commerce.currencyCode}`;
+    const text = `${siteConfig.commerce.whatsappGreeting}\n\n• [${product.indexLabel}] ${product.name}${variantPart} — ${siteConfig.commerce.currencySymbol}${product.price.toLocaleString('es-CL')} ${siteConfig.commerce.currencyCode}\n\n(Valores sujetos a confirmación según catálogo web oficial)`;
     window.open(
-      `https://wa.me/${siteConfig.commerce.whatsappPhone}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -353,14 +355,16 @@ export default function App() {
 
   const handleCheckoutWhatsApp = () => {
     if (cart.length === 0) return;
+    const cleanPhone = siteConfig.commerce.whatsappPhone.replace(/\D/g, '');
+    if (!cleanPhone) return;
     const lines = cart.map((item) => {
       const v = item.variant ? ` (${item.variant})` : '';
-      return `• ${item.qty}x ${item.name}${v} — ${siteConfig.commerce.currencySymbol}${(item.price * item.qty).toLocaleString('es-CL')}`;
+      return `• ${item.qty}x ${item.name}${v} (${siteConfig.commerce.currencySymbol}${item.price.toLocaleString('es-CL')} c/u) — ${siteConfig.commerce.currencySymbol}${(item.price * item.qty).toLocaleString('es-CL')}`;
     });
     const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-    const msg = `${siteConfig.commerce.whatsappGreeting}\n\n${lines.join('\n')}\n\nModalidad: ${DELIVERY_LABELS[deliveryMethod]}\nTotal estimado: ${siteConfig.commerce.currencySymbol}${total.toLocaleString('es-CL')} ${siteConfig.commerce.currencyCode}`;
+    const msg = `${siteConfig.commerce.whatsappGreeting}\n\n${lines.join('\n')}\n\nModalidad: ${DELIVERY_LABELS[deliveryMethod]}\nTotal estimado: ${siteConfig.commerce.currencySymbol}${total.toLocaleString('es-CL')} ${siteConfig.commerce.currencyCode}\n(Sujeto a confirmación con catálogo web oficial)`;
     window.open(
-      `https://wa.me/${siteConfig.commerce.whatsappPhone}?text=${encodeURIComponent(msg)}`,
+      `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`,
       '_blank',
       'noopener,noreferrer'
     );

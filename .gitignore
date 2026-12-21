@@ -18,3 +18,10 @@ Thumbs.db
 
 # Packs opcionales de pago (solo locales en tu PC, no se suben a GitHub)
 extras/
+
+# Documentos comerciales / contratos y residuos legacy (evita fugas si el repo pasa a público)
+*.pdf
+presentacion-cliente.html
+Plantilla-Datos-Cliente.md
+astro.config.mjs
+*.astro
