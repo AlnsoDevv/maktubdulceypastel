@@ -90,6 +90,7 @@ export default function App() {
   );
   const [viewMode, setViewMode] = useState<ViewMode>(siteConfig.features.defaultView);
   const [transitioningTo, setTransitioningTo] = useState<ViewMode | null>(null);
+  const [skipViewIntro, setSkipViewIntro] = useState(false);
   const [overLightHero, setOverLightHero] = useState(true);
   const [activeSectionId, setActiveSectionId] = useState('hero-section');
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname));
@@ -163,14 +164,14 @@ export default function App() {
 
   // Bloquear scroll del documento completo (html + body) cuando el carrito está abierto
   useEffect(() => {
-    const locked = isCartOpen || !preloaderDone || Boolean(transitioningTo);
+    const locked = isCartOpen || !preloaderDone;
     document.documentElement.style.overflow = locked ? 'hidden' : '';
     document.body.style.overflow = locked ? 'hidden' : '';
     return () => {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [isCartOpen, preloaderDone, transitioningTo]);
+  }, [isCartOpen, preloaderDone]);
 
   useEffect(() => {
     return () => {
@@ -259,6 +260,20 @@ export default function App() {
     }, 2400);
   };
 
+  const completeViewTransition = useCallback((targetMode: ViewMode) => {
+    window.clearTimeout(viewTransitionTimerRef.current);
+    // Evita que la vista recién montada repita animaciones de entrada (efecto "recarga")
+    setSkipViewIntro(true);
+    setViewMode(targetMode);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    // Espera 1 frame para que la vista nueva esté 100% pintada antes de quitar la capa deslizante
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setTransitioningTo(null);
+      });
+    });
+  }, []);
+
   const handleChangeView = (nextMode: ViewMode) => {
     if (isProductPage) {
       navigateTo('/');
@@ -267,27 +282,18 @@ export default function App() {
 
     // En celular cambia al instante sin animación de cortina
     if (isMobileViewport()) {
+      setSkipViewIntro(true);
       setViewMode(nextMode);
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
-    // En escritorio la nueva vista se desliza por encima y se consolida al terminar
+    // En escritorio la nueva vista se desliza por encima y se consolida sin parpadeo al terminar
     setTransitioningTo(nextMode);
     window.clearTimeout(viewTransitionTimerRef.current);
     viewTransitionTimerRef.current = window.setTimeout(() => {
-      setViewMode(nextMode);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      setTransitioningTo(null);
-    }, 1000);
-  };
-
-  const completeViewTransition = () => {
-    if (!transitioningTo) return;
-    window.clearTimeout(viewTransitionTimerRef.current);
-    setViewMode(transitioningTo);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setTransitioningTo(null);
+      completeViewTransition(nextMode);
+    }, 950);
   };
 
   const handleHome = () => {
@@ -437,6 +443,7 @@ export default function App() {
             <>
               <HeroLogo
                 ready={preloaderDone}
+                instant={skipViewIntro}
                 onSwitchCompact={() => handleChangeView('compact')}
               />
               <ShowroomView
@@ -448,6 +455,7 @@ export default function App() {
             </>
           ) : (
             <CompactView
+              instant={skipViewIntro}
               onOpenProduct={handleOpenProduct}
               onQuickAdd={handleAddToCart}
               onWhatsAppDirect={handleWhatsAppDirect}
@@ -464,9 +472,9 @@ export default function App() {
         <div
           aria-hidden="true"
           onAnimationEnd={(e) => {
-            if (e.target === e.currentTarget) completeViewTransition();
+            if (e.target === e.currentTarget) completeViewTransition('compact');
           }}
-          className="pointer-events-none fixed inset-0 z-30 overflow-hidden bg-[#1c1410] border-l-2 border-[var(--accent)] shadow-[-24px_0_70px_rgba(0,0,0,0.65)] animate-page-from-right"
+          className="pointer-events-none fixed inset-0 z-30 overflow-hidden bg-[var(--olive-deep)] border-l-2 border-[var(--accent)] shadow-[-24px_0_70px_rgba(0,0,0,0.65)] animate-page-from-right"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none z-20" />
           <CompactView
@@ -482,9 +490,9 @@ export default function App() {
         <div
           aria-hidden="true"
           onAnimationEnd={(e) => {
-            if (e.target === e.currentTarget) completeViewTransition();
+            if (e.target === e.currentTarget) completeViewTransition('scroll');
           }}
-          className="pointer-events-none fixed inset-0 z-30 overflow-hidden bg-[#f6efe6] border-r-2 border-[var(--accent)] shadow-[24px_0_70px_rgba(0,0,0,0.55)] animate-page-from-left"
+          className="pointer-events-none fixed inset-0 z-30 overflow-hidden bg-[var(--paper)] border-r-2 border-[var(--accent)] shadow-[24px_0_70px_rgba(0,0,0,0.55)] animate-page-from-left"
         >
           <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-transparent to-transparent pointer-events-none z-20" />
           <HeroLogo ready={true} instant onSwitchCompact={() => {}} />
