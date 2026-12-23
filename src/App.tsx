@@ -89,7 +89,7 @@ export default function App() {
     () => !siteConfig.features.enablePreloader || isMobileViewport()
   );
   const [viewMode, setViewMode] = useState<ViewMode>(siteConfig.features.defaultView);
-  const [transitioningTo, setTransitioningTo] = useState<ViewMode | null>(null);
+  const [viewAnimClass, setViewAnimClass] = useState<string>('');
   const [skipViewIntro, setSkipViewIntro] = useState(false);
   const [overLightHero, setOverLightHero] = useState(true);
   const [activeSectionId, setActiveSectionId] = useState('hero-section');
@@ -260,40 +260,27 @@ export default function App() {
     }, 2400);
   };
 
-  const completeViewTransition = useCallback((targetMode: ViewMode) => {
-    window.clearTimeout(viewTransitionTimerRef.current);
-    // Evita que la vista recién montada repita animaciones de entrada (efecto "recarga")
-    setSkipViewIntro(true);
-    setViewMode(targetMode);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    // Espera 1 frame para que la vista nueva esté 100% pintada antes de quitar la capa deslizante
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setTransitioningTo(null);
-      });
-    });
-  }, []);
-
   const handleChangeView = (nextMode: ViewMode) => {
     if (isProductPage) {
       navigateTo('/');
     }
-    if (nextMode === viewMode || transitioningTo) return;
+    if (nextMode === viewMode) return;
 
-    // En celular cambia al instante sin animación de cortina
+    window.clearTimeout(viewTransitionTimerRef.current);
+    setSkipViewIntro(true);
+    setViewMode(nextMode);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    // En celular cambia al instante; en escritorio desliza la propia vista en GPU (sin duplicar el DOM)
     if (isMobileViewport()) {
-      setSkipViewIntro(true);
-      setViewMode(nextMode);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      setViewAnimClass('');
       return;
     }
 
-    // En escritorio la nueva vista se desliza por encima y se consolida sin parpadeo al terminar
-    setTransitioningTo(nextMode);
-    window.clearTimeout(viewTransitionTimerRef.current);
+    setViewAnimClass(nextMode === 'compact' ? 'animate-page-from-right' : 'animate-page-from-left');
     viewTransitionTimerRef.current = window.setTimeout(() => {
-      completeViewTransition(nextMode);
-    }, 950);
+      setViewAnimClass('');
+    }, 520);
   };
 
   const handleHome = () => {
@@ -388,15 +375,9 @@ export default function App() {
       <div id="top" />
 
       <Navbar
-        viewMode={transitioningTo ?? viewMode}
+        viewMode={viewMode}
         onChangeView={handleChangeView}
-        overLightHero={
-          isProductPage
-            ? false
-            : transitioningTo
-              ? transitioningTo === 'scroll'
-              : overLightHero
-        }
+        overLightHero={isProductPage ? false : overLightHero}
         onHome={handleHome}
       />
 
@@ -438,7 +419,7 @@ export default function App() {
           <SiteFooter />
         </main>
       ) : (
-        <main>
+        <main key={viewMode} className={viewAnimClass}>
           {viewMode === 'scroll' ? (
             <>
               <HeroLogo
@@ -465,38 +446,6 @@ export default function App() {
           <ExtraSections onOpenProduct={handleOpenProduct} />
           <SiteFooter />
         </main>
-      )}
-
-      {/* Capa de transición deslizante sobre el punto exacto donde estás */}
-      {transitioningTo === 'compact' && (
-        <div
-          aria-hidden="true"
-          onAnimationEnd={(e) => {
-            if (e.target === e.currentTarget) completeViewTransition('compact');
-          }}
-          className="pointer-events-none fixed inset-0 z-30 overflow-hidden bg-[var(--olive-deep)] border-l-2 border-[var(--accent)] shadow-[-24px_0_70px_rgba(0,0,0,0.65)] animate-page-from-right"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none z-20" />
-          <CompactView
-            instant
-            onOpenProduct={() => {}}
-            onQuickAdd={() => {}}
-            onWhatsAppDirect={() => {}}
-          />
-        </div>
-      )}
-
-      {transitioningTo === 'scroll' && (
-        <div
-          aria-hidden="true"
-          onAnimationEnd={(e) => {
-            if (e.target === e.currentTarget) completeViewTransition('scroll');
-          }}
-          className="pointer-events-none fixed inset-0 z-30 overflow-hidden bg-[var(--paper)] border-r-2 border-[var(--accent)] shadow-[24px_0_70px_rgba(0,0,0,0.55)] animate-page-from-left"
-        >
-          <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-transparent to-transparent pointer-events-none z-20" />
-          <HeroLogo ready={true} instant onSwitchCompact={() => {}} />
-        </div>
       )}
 
       <CartDrawer

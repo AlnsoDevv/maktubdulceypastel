@@ -17,7 +17,9 @@ export function Navbar({
 }: NavbarProps) {
   const isLightBar = viewMode === 'scroll' && overLightHero;
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredMode, setHoveredMode] = useState<ViewMode | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
+  const indicatorMode = hoveredMode ?? viewMode;
 
   useEffect(() => {
     let rafId = 0;
@@ -111,9 +113,10 @@ export function Navbar({
           )}
         </a>
 
-        {/* Top-center: Selector de modo Showroom <-> Compacto */}
+        {/* Top-center: Selector de modo Showroom <-> Compacto con píldora magnética al pasar el mouse */}
         <div
-          className={`flex items-center p-1 rounded-xl border transition-colors ${
+          onMouseLeave={() => setHoveredMode(null)}
+          className={`relative grid grid-cols-2 p-1 rounded-xl border transition-colors ${
             isLightBar
               ? 'border-[#2b1e17]/15 bg-[#fffaf3]/85'
               : 'border-[#f6efe6]/15 bg-[#271c16]/90'
@@ -121,14 +124,28 @@ export function Navbar({
           role="tablist"
           aria-label="Modo de visualización"
         >
+          {/* Píldora deslizante que sigue al cursor como vista previa lista para cambiar */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-[var(--accent)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              indicatorMode === 'compact' ? 'translate-x-full' : 'translate-x-0'
+            } ${hoveredMode && hoveredMode !== viewMode ? 'opacity-85 scale-[0.98]' : 'opacity-100 scale-100'}`}
+          />
+
           <button
             type="button"
             role="tab"
             aria-selected={viewMode === 'scroll'}
-            onClick={() => onChangeView('scroll')}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-300 cursor-pointer ${
-              viewMode === 'scroll'
-                ? 'bg-[var(--accent)] text-[#1c1410] shadow-sm'
+            onMouseEnter={() => setHoveredMode('scroll')}
+            onFocus={() => setHoveredMode('scroll')}
+            onBlur={() => setHoveredMode(null)}
+            onClick={() => {
+              setHoveredMode(null);
+              onChangeView('scroll');
+            }}
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors duration-250 cursor-pointer ${
+              indicatorMode === 'scroll'
+                ? 'text-[#1c1410]'
                 : isLightBar
                   ? 'text-[#2b1e17]/65 hover:text-[#2b1e17]'
                   : 'text-[#faf4ec]/65 hover:text-[#faf4ec]'
@@ -145,10 +162,16 @@ export function Navbar({
             type="button"
             role="tab"
             aria-selected={viewMode === 'compact'}
-            onClick={() => onChangeView('compact')}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-all duration-300 cursor-pointer ${
-              viewMode === 'compact'
-                ? 'bg-[var(--accent)] text-[#1c1410] shadow-sm'
+            onMouseEnter={() => setHoveredMode('compact')}
+            onFocus={() => setHoveredMode('compact')}
+            onBlur={() => setHoveredMode(null)}
+            onClick={() => {
+              setHoveredMode(null);
+              onChangeView('compact');
+            }}
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors duration-250 cursor-pointer ${
+              indicatorMode === 'compact'
+                ? 'text-[#1c1410]'
                 : isLightBar
                   ? 'text-[#2b1e17]/65 hover:text-[#2b1e17]'
                   : 'text-[#faf4ec]/65 hover:text-[#faf4ec]'
