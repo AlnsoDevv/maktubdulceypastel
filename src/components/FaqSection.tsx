@@ -40,7 +40,7 @@ const FAQ_ITEMS: FaqItem[] = [
  *   y el contenido se despliega suavemente (en celular abre al instante sin lag).
  */
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggle = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));
