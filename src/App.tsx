@@ -393,8 +393,6 @@ export default function App() {
 
   return (
     <>
-      {!preloaderDone && <PreloaderCurtain onComplete={handlePreloaderComplete} />}
-
       {/* Nieve suave global cayendo por toda la experiencia navideña */}
       <Snowfall count={26} className="fixed z-20" />
 
@@ -520,6 +518,9 @@ export default function App() {
         cartCount={totalCartItems}
         onOpenCart={() => setIsCartOpen(true)}
       />
+
+      {/* Preloader montado al final para medir la posición exacta de [data-hero-coin] ya renderizado */}
+      {!preloaderDone && <PreloaderCurtain onComplete={handlePreloaderComplete} />}
 
       {/* Editor en vivo SOLO en desarrollo local (npm run dev); nunca existe en producción */}
       {import.meta.env.DEV && (

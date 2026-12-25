@@ -40,8 +40,12 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
       }
     };
     measure();
+    const raf = requestAnimationFrame(measure);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measure);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,12 +56,12 @@ export function PreloaderCurtain({ onComplete }: PreloaderCurtainProps) {
 
     const exitTimer = window.setTimeout(() => {
       setPhase('exiting');
-    }, 1550);
+    }, 1750);
 
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
       onComplete();
-    }, 2100);
+    }, 2350);
 
     return () => {
       window.clearTimeout(exitTimer);
