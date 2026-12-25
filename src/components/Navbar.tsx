@@ -281,15 +281,71 @@ export function Navbar({
           </button>
         </div>
 
-        {/* Derecha: Instagram */}
-        <div className="hidden lg:flex items-center justify-end min-w-[100px]">
+        {/* Derecha: Botón Instagram con barrido de color estilo escáner */}
+        <div className="hidden lg:flex items-center justify-end min-w-[115px]">
           <a
             href={siteConfig.socials[0]?.href ?? 'https://www.instagram.com/maktubdulceypastel/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] font-bold uppercase tracking-[0.16em] opacity-70 hover:opacity-100 hover:text-[var(--accent)] transition-all whitespace-nowrap"
+            aria-label="Visitar Instagram de Maktub"
+            className="group/ig inline-flex items-center gap-2.5 py-1.5 px-2 focus:outline-none"
           >
-            Instagram ↗
+            <span className="relative block w-7 h-7 shrink-0">
+              {/* Barra superior que baja barriendo el ícono al pasar el mouse */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-1.5 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#f58529] via-[#e1306c] to-[#c13584] transition-all duration-350 ease-out group-hover/ig:top-[calc(100%+3px)]"
+              />
+
+              {/* Capa base apagada */}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-7 h-7 opacity-40"
+                aria-hidden="true"
+              >
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" />
+                <circle cx="12" cy="12" r="4.3" />
+                <circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
+
+              {/* Capa degradado oficial de Instagram que se revela de arriba hacia abajo */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 h-0 overflow-hidden transition-[height] duration-350 ease-out group-hover/ig:h-full"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="url(#nav-ig-gradient)"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-7 h-7"
+                >
+                  <defs>
+                    <linearGradient id="nav-ig-gradient" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#feda75" />
+                      <stop offset="28%" stopColor="#fa7e1e" />
+                      <stop offset="58%" stopColor="#d62976" />
+                      <stop offset="82%" stopColor="#962fbf" />
+                      <stop offset="100%" stopColor="#4f5bd5" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" />
+                  <circle cx="12" cy="12" r="4.3" />
+                  <circle cx="17.6" cy="6.4" r="1.15" fill="url(#nav-ig-gradient)" stroke="none" />
+                </svg>
+              </span>
+            </span>
+
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] opacity-75 group-hover/ig:opacity-100 group-hover/ig:text-[#e1306c] transition-colors whitespace-nowrap">
+              Instagram
+            </span>
           </a>
         </div>
       </div>

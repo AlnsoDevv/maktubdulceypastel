@@ -10,6 +10,7 @@ import { CompactView } from './components/CompactView';
 import { ExtraSections } from './components/ExtraSections';
 import { ProductPage } from './components/ProductPage';
 import { LegalPage } from './components/LegalPage';
+import { FaqSection } from './components/FaqSection';
 import { SiteFooter } from './components/SiteFooter';
 import {
   CartDrawer,
@@ -496,6 +497,7 @@ export default function App() {
             />
           )}
 
+          <FaqSection />
           <SiteFooter
             onChangeView={handleChangeView}
             onGoAbout={handleGoAbout}

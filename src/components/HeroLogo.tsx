@@ -468,20 +468,7 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
           </span>
         </a>
 
-        <button
-          type="button"
-          onClick={onSwitchCompact}
-          style={{ backgroundColor: 'var(--accent)', color: 'var(--paper-ink)' }}
-          className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[10px] font-extrabold tracking-[0.18em] uppercase shadow-md hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-300 cursor-pointer"
-        >
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-            <rect x="3" y="3" width="7" height="7" rx="1.6" />
-            <rect x="14" y="3" width="7" height="7" rx="1.6" />
-            <rect x="3" y="14" width="7" height="7" rx="1.6" />
-            <rect x="14" y="14" width="7" height="7" rx="1.6" />
-          </svg>
-          MENÚ RÁPIDO
-        </button>
+        <div aria-hidden="true" className="hidden sm:block w-[170px]" />
       </div>
     </section>
   );

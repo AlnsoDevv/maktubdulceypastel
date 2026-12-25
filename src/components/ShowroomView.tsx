@@ -140,43 +140,6 @@ export function ShowroomView({
           <span className="font-display text-4xl sm:text-6xl font-bold uppercase text-[var(--accent)]">delicias</span>
         </h2>
       </div>
-      {/* Indicador lateral de progreso (desktop) */}
-      {centerInShowroom && (
-        <nav
-          id="scroll-dots"
-          aria-label="Navegación rápida de productos"
-          className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 p-2.5 rounded-full border border-[#f6efe6]/15 bg-[var(--bg-elevated)]/90 backdrop-blur-md shadow-lg"
-        >
-        <a
-          href="#hero-section"
-          title="Inicio"
-          aria-label="Ir al inicio"
-          className={`w-2 h-2 rounded-full transition-all ${
-            activeSectionId === 'hero-section'
-              ? 'bg-[var(--accent)] scale-150 shadow-[0_0_10px_var(--accent)]'
-              : 'bg-white/35 hover:bg-white'
-          }`}
-        />
-        {products.map((product, index) => {
-          const id = `product-${index}`;
-          const isActive = activeSectionId === id;
-          return (
-            <a
-              key={product.id}
-              href={`#${id}`}
-              title={`${product.indexLabel} · ${product.name}`}
-              aria-label={`Ir a ${product.name}`}
-              className={`w-2 h-2 rounded-full transition-all ${
-                isActive
-                  ? 'bg-[var(--accent)] scale-150 shadow-[0_0_10px_var(--accent)]'
-                  : 'bg-white/35 hover:bg-white'
-              }`}
-            />
-          );
-          })}
-        </nav>
-      )}
-
       {/* Píldora flotante inferior con progreso */}
       {activeProduct && centerInShowroom && (
         <div className="fixed bottom-5 left-5 z-30 hidden lg:flex items-center gap-3 px-4 py-2.5 rounded-xl border border-[#f6efe6]/15 bg-[var(--bg-elevated)]/95 backdrop-blur-md shadow-xl animate-fade-in">
@@ -413,8 +376,36 @@ export function ShowroomView({
                 </div>
               </div>
 
-              {/* Columna de Información limpia: solo Opciones y Precio en grande */}
+              {/* Columna de Información: Mini resumen + Opciones + Precio en grande */}
               <div className={`lg:col-span-6 max-w-[360px] sm:max-w-[460px] lg:max-w-none mx-auto w-full ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+
+                {/* Mini resumen breve (más corto que la ficha completa) */}
+                <div
+                  className="mb-3 sm:mb-4"
+                  style={
+                    isMobile
+                      ? undefined
+                      : {
+                          transform: shown
+                            ? 'translate3d(0, 0, 0)'
+                            : `translate3d(${60 * textDir}px, 14px, 0)`,
+                          opacity: shown ? 1 : 0,
+                          transition: `transform 0.8s ${EASE} 180ms, opacity 0.7s ease-out 180ms`,
+                        }
+                  }
+                >
+                  <p className="text-sm sm:text-base text-[#fbf3e4]/80 leading-snug line-clamp-2">
+                    {product.subtitle}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onOpenProduct(product)}
+                    className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)] hover:underline cursor-pointer"
+                  >
+                    <span>Ver ficha completa</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
 
                 {/* Selector interactivo de opciones/variantes sin abrir la ficha */}
                 {product.variants && product.variants.length > 0 && (
