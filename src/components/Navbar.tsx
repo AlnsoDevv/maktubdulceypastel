@@ -281,7 +281,7 @@ export function Navbar({
           </button>
         </div>
 
-        {/* Derecha: Botón Instagram con barrido de color estilo escáner */}
+        {/* Derecha: Botón Instagram con barrido de color */}
         <div className="hidden lg:flex items-center justify-end min-w-[115px]">
           <a
             href={siteConfig.socials[0]?.href ?? 'https://www.instagram.com/maktubdulceypastel/'}
@@ -291,12 +291,6 @@ export function Navbar({
             className="group/ig inline-flex items-center gap-2.5 py-1.5 px-2 focus:outline-none"
           >
             <span className="relative block w-7 h-7 shrink-0">
-              {/* Barra superior que baja barriendo el ícono al pasar el mouse */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-1.5 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#f58529] via-[#e1306c] to-[#c13584] transition-all duration-350 ease-out group-hover/ig:top-[calc(100%+3px)]"
-              />
-
               {/* Capa base apagada */}
               <svg
                 viewBox="0 0 24 24"
