@@ -17,6 +17,7 @@ import {
   type DeliveryMethod,
 } from './components/CartDrawer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
+import { LegalModal, type LegalTab } from './components/LegalModal';
 import { Snowfall } from './components/Decor';
 import { LiveEditorPanel } from './components/LiveEditorPanel'; // TEMPORAL: eliminar tras reunión con cliente
 import { navigateTo, parseRoute, productPath, type Route } from './lib/router';
@@ -95,6 +96,7 @@ export default function App() {
   const [activeSectionId, setActiveSectionId] = useState('hero-section');
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname));
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [cart, setCart] = useState<CartItem[]>(loadInitialCart);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('metro-grecia');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -395,6 +397,7 @@ export default function App() {
         overLightHero={isProductPage ? false : overLightHero}
         onHome={handleHome}
         onGoAbout={handleGoAbout}
+        onOpenLegal={setLegalTab}
       />
 
       {isProductPage ? (
@@ -477,6 +480,12 @@ export default function App() {
       <WhatsAppFloat
         cartCount={totalCartItems}
         onOpenCart={() => setIsCartOpen(true)}
+      />
+
+      <LegalModal
+        tab={legalTab}
+        onChangeTab={setLegalTab}
+        onClose={() => setLegalTab(null)}
       />
 
       {/* Editor en vivo SOLO en desarrollo local (npm run dev); nunca existe en producción */}

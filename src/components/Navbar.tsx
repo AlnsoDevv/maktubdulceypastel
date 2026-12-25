@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { siteConfig, type ViewMode } from '../config/site.config';
 import { ChristmasLights } from './Decor';
+import type { LegalTab } from './LegalModal';
+
+type NavTabKey = 'scroll' | 'compact' | 'about' | 'terminos' | 'privacidad';
 
 interface NavbarProps {
   viewMode: ViewMode;
@@ -8,6 +11,7 @@ interface NavbarProps {
   overLightHero: boolean;
   onHome: () => void;
   onGoAbout: () => void;
+  onOpenLegal: (tab: LegalTab) => void;
 }
 
 export function Navbar({
@@ -16,12 +20,26 @@ export function Navbar({
   overLightHero,
   onHome,
   onGoAbout,
+  onOpenLegal,
 }: NavbarProps) {
   const isLightBar = viewMode === 'scroll' && overLightHero;
   const [scrolled, setScrolled] = useState(false);
-  const [hoveredMode, setHoveredMode] = useState<ViewMode | null>(null);
+  const [hoveredTab, setHoveredTab] = useState<NavTabKey | null>(null);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({ left: 4, width: 0 });
   const progressRef = useRef<HTMLDivElement | null>(null);
-  const indicatorMode = hoveredMode ?? viewMode;
+  const tabRefs = useRef<Partial<Record<NavTabKey, HTMLButtonElement | null>>>({});
+  const indicatorTab: NavTabKey = hoveredTab ?? viewMode;
+
+  useEffect(() => {
+    const updatePill = () => {
+      const btn = tabRefs.current[indicatorTab];
+      if (!btn) return;
+      setPillStyle({ left: btn.offsetLeft, width: btn.offsetWidth });
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [indicatorTab]);
 
   useEffect(() => {
     let rafId = 0;
@@ -115,45 +133,54 @@ export function Navbar({
           )}
         </a>
 
-        {/* Top-center: Selector de modo Showroom <-> Compacto con píldora magnética al pasar el mouse */}
+        {/* Top-center: Navegación principal con píldora magnética al pasar el mouse */}
         <div
-          onMouseLeave={() => setHoveredMode(null)}
-          className={`relative grid grid-cols-2 p-1 rounded-xl border transition-colors ${
+          onMouseLeave={() => setHoveredTab(null)}
+          className={`relative flex items-center gap-0.5 p-1 rounded-xl border transition-colors max-w-[calc(100vw-5.5rem)] overflow-x-auto ${
             isLightBar
               ? 'border-[#2b1e17]/15 bg-[#fffaf3]/85'
               : 'border-[#f6efe6]/15 bg-[#271c16]/90'
           }`}
           role="tablist"
-          aria-label="Modo de visualización"
+          aria-label="Navegación principal"
         >
-          {/* Píldora deslizante que sigue al cursor como vista previa lista para cambiar */}
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-[var(--accent)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              indicatorMode === 'compact' ? 'translate-x-full' : 'translate-x-0'
-            } ${hoveredMode && hoveredMode !== viewMode ? 'opacity-85 scale-[0.98]' : 'opacity-100 scale-100'}`}
-          />
+          {/* Píldora deslizante que sigue al cursor sobre cualquier pestaña */}
+          {pillStyle.width > 0 && (
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                width: `${pillStyle.width}px`,
+              }}
+              className={`pointer-events-none absolute top-1 bottom-1 left-0 rounded-lg bg-[var(--accent)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                hoveredTab && hoveredTab !== viewMode ? 'opacity-90' : 'opacity-100'
+              }`}
+            />
+          )}
 
           <button
+            ref={(el) => {
+              tabRefs.current.scroll = el;
+            }}
             type="button"
             role="tab"
             aria-selected={viewMode === 'scroll'}
-            onMouseEnter={() => setHoveredMode('scroll')}
-            onFocus={() => setHoveredMode('scroll')}
-            onBlur={() => setHoveredMode(null)}
+            onMouseEnter={() => setHoveredTab('scroll')}
+            onFocus={() => setHoveredTab('scroll')}
+            onBlur={() => setHoveredTab(null)}
             onClick={() => {
-              setHoveredMode(null);
+              setHoveredTab(null);
               onChangeView('scroll');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors duration-250 cursor-pointer ${
-              indicatorMode === 'scroll'
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+              indicatorTab === 'scroll'
                 ? 'text-[#1c1410]'
                 : isLightBar
-                  ? 'text-[#2b1e17]/65 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/65 hover:text-[#faf4ec]'
+                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
             }`}
           >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <svg className="hidden sm:block w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <rect x="4" y="4" width="16" height="16" rx="3" />
               <path d="M12 8v8m0 0-3-3m3 3 3-3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -161,25 +188,28 @@ export function Navbar({
           </button>
 
           <button
+            ref={(el) => {
+              tabRefs.current.compact = el;
+            }}
             type="button"
             role="tab"
             aria-selected={viewMode === 'compact'}
-            onMouseEnter={() => setHoveredMode('compact')}
-            onFocus={() => setHoveredMode('compact')}
-            onBlur={() => setHoveredMode(null)}
+            onMouseEnter={() => setHoveredTab('compact')}
+            onFocus={() => setHoveredTab('compact')}
+            onBlur={() => setHoveredTab(null)}
             onClick={() => {
-              setHoveredMode(null);
+              setHoveredTab(null);
               onChangeView('compact');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors duration-250 cursor-pointer ${
-              indicatorMode === 'compact'
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+              indicatorTab === 'compact'
                 ? 'text-[#1c1410]'
                 : isLightBar
-                  ? 'text-[#2b1e17]/65 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/65 hover:text-[#faf4ec]'
+                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
             }`}
           >
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <svg className="hidden sm:block w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
               <rect x="3" y="14" width="7" height="7" rx="1.5" />
@@ -187,22 +217,95 @@ export function Navbar({
             </svg>
             <span>Catálogo</span>
           </button>
-        </div>
 
-        {/* Derecha: Enlace directo a Sobre Maktub + Instagram */}
-        <div className="flex items-center justify-end gap-4 min-w-fit sm:min-w-[140px]">
+          <span
+            aria-hidden="true"
+            className={`mx-1 h-4 w-[1px] shrink-0 ${isLightBar ? 'bg-[#2b1e17]/15' : 'bg-[#faf4ec]/15'}`}
+          />
+
           <button
+            ref={(el) => {
+              tabRefs.current.about = el;
+            }}
             type="button"
-            onClick={onGoAbout}
-            className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] opacity-80 hover:opacity-100 hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+            role="tab"
+            aria-selected={false}
+            onMouseEnter={() => setHoveredTab('about')}
+            onFocus={() => setHoveredTab('about')}
+            onBlur={() => setHoveredTab(null)}
+            onClick={() => {
+              setHoveredTab(null);
+              onGoAbout();
+            }}
+            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+              indicatorTab === 'about'
+                ? 'text-[#1c1410]'
+                : isLightBar
+                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
+            }`}
           >
             Sobre Maktub
           </button>
+
+          <button
+            ref={(el) => {
+              tabRefs.current.terminos = el;
+            }}
+            type="button"
+            role="tab"
+            aria-selected={false}
+            onMouseEnter={() => setHoveredTab('terminos')}
+            onFocus={() => setHoveredTab('terminos')}
+            onBlur={() => setHoveredTab(null)}
+            onClick={() => {
+              setHoveredTab(null);
+              onOpenLegal('terminos');
+            }}
+            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+              indicatorTab === 'terminos'
+                ? 'text-[#1c1410]'
+                : isLightBar
+                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
+            }`}
+          >
+            Términos
+          </button>
+
+          <button
+            ref={(el) => {
+              tabRefs.current.privacidad = el;
+            }}
+            type="button"
+            role="tab"
+            aria-selected={false}
+            onMouseEnter={() => setHoveredTab('privacidad')}
+            onFocus={() => setHoveredTab('privacidad')}
+            onBlur={() => setHoveredTab(null)}
+            onClick={() => {
+              setHoveredTab(null);
+              onOpenLegal('privacidad');
+            }}
+            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+              indicatorTab === 'privacidad'
+                ? 'text-[#1c1410]'
+                : isLightBar
+                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
+                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
+            }`}
+          >
+            Privacidad
+          </button>
+        </div>
+
+        {/* Derecha: Instagram (solo escritorio amplio) */}
+        <div className="hidden lg:flex items-center justify-end min-w-[100px]">
           <a
             href={siteConfig.socials[0]?.href ?? 'https://www.instagram.com/maktubdulceypastel/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden lg:inline-flex text-[11px] font-bold uppercase tracking-[0.16em] opacity-65 hover:opacity-100 hover:text-[var(--accent)] transition-all whitespace-nowrap"
+            className="text-[11px] font-bold uppercase tracking-[0.16em] opacity-70 hover:opacity-100 hover:text-[var(--accent)] transition-all whitespace-nowrap"
           >
             Instagram ↗
           </a>
