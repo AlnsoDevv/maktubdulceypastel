@@ -656,6 +656,85 @@
   animation: shimmerSweep 1.05s ease-out;
 }
 
+/* ==========================================================================
+   BOTÓN "AGREGAR AL PEDIDO" (animación hover con brillo, elevación e ícono)
+   ========================================================================== */
+.btn-add-order {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-out-soft),
+    filter 0.25s ease;
+}
+
+.btn-add-order::before {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  transition: transform 0.65s var(--ease-out-soft);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-add-order > * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-add-order__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.btn-add-order:not(:disabled):hover,
+.btn-add-order:not(:disabled):focus-visible {
+  transform: translateY(-2.5px) scale(1.025);
+  filter: brightness(1.05);
+  box-shadow:
+    0 12px 26px -6px color-mix(in srgb, var(--accent) 62%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+}
+
+.btn-add-order:not(:disabled):hover::before,
+.btn-add-order:not(:disabled):focus-visible::before {
+  transform: translateX(460%) skewX(-22deg);
+}
+
+.btn-add-order:not(:disabled):hover .btn-add-order__icon,
+.btn-add-order:not(:disabled):focus-visible .btn-add-order__icon {
+  transform: rotate(90deg) scale(1.18);
+}
+
+.btn-add-order:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  filter: brightness(0.96);
+  transition-duration: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-add-order,
+  .btn-add-order::before,
+  .btn-add-order__icon {
+    transition: none;
+  }
+
+  .btn-add-order:not(:disabled):hover {
+    transform: none;
+  }
+}
+
 @keyframes floatBob {
   0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
   50% { transform: translateY(-13px) rotate(calc(var(--r, 0deg) + 5deg)); }
