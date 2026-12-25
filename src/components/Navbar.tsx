@@ -3,7 +3,7 @@ import { siteConfig, type ViewMode } from '../config/site.config';
 import { ChristmasLights } from './Decor';
 import type { LegalTab } from './LegalModal';
 
-type NavTabKey = 'scroll' | 'compact' | 'about' | 'terminos' | 'privacidad';
+type SwitcherTabKey = 'scroll' | 'compact';
 
 interface NavbarProps {
   viewMode: ViewMode;
@@ -24,11 +24,11 @@ export function Navbar({
 }: NavbarProps) {
   const isLightBar = viewMode === 'scroll' && overLightHero;
   const [scrolled, setScrolled] = useState(false);
-  const [hoveredTab, setHoveredTab] = useState<NavTabKey | null>(null);
+  const [hoveredTab, setHoveredTab] = useState<SwitcherTabKey | null>(null);
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({ left: 4, width: 0 });
   const progressRef = useRef<HTMLDivElement | null>(null);
-  const tabRefs = useRef<Partial<Record<NavTabKey, HTMLButtonElement | null>>>({});
-  const indicatorTab: NavTabKey = hoveredTab ?? viewMode;
+  const tabRefs = useRef<Partial<Record<SwitcherTabKey, HTMLButtonElement | null>>>({});
+  const indicatorTab: SwitcherTabKey = hoveredTab ?? viewMode;
 
   useEffect(() => {
     const updatePill = () => {
@@ -133,18 +133,17 @@ export function Navbar({
           )}
         </a>
 
-        {/* Top-center: Navegación principal con píldora magnética al pasar el mouse */}
+        {/* Centro: Selector separado solo para Vitrina <-> Catálogo */}
         <div
           onMouseLeave={() => setHoveredTab(null)}
-          className={`relative flex items-center gap-0.5 p-1 rounded-xl border transition-colors max-w-[calc(100vw-5.5rem)] overflow-x-auto ${
+          className={`relative flex items-center gap-0.5 p-1 rounded-xl border transition-colors shrink-0 ${
             isLightBar
               ? 'border-[#2b1e17]/15 bg-[#fffaf3]/85'
               : 'border-[#f6efe6]/15 bg-[#271c16]/90'
           }`}
           role="tablist"
-          aria-label="Navegación principal"
+          aria-label="Modo de visualización"
         >
-          {/* Píldora deslizante que sigue al cursor sobre cualquier pestaña */}
           {pillStyle.width > 0 && (
             <span
               aria-hidden="true"
@@ -172,7 +171,7 @@ export function Navbar({
               setHoveredTab(null);
               onChangeView('scroll');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
               indicatorTab === 'scroll'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -201,7 +200,7 @@ export function Navbar({
               setHoveredTab(null);
               onChangeView('compact');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
               indicatorTab === 'compact'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -217,99 +216,66 @@ export function Navbar({
             </svg>
             <span>Catálogo</span>
           </button>
+        </div>
 
-          <span
-            aria-hidden="true"
-            className={`mx-1 h-4 w-[1px] shrink-0 ${isLightBar ? 'bg-[#2b1e17]/15' : 'bg-[#faf4ec]/15'}`}
-          />
-
+        {/* Derecha: Enlaces separados (Sobre Maktub, Términos, Privacidad e Instagram) */}
+        <nav
+          aria-label="Enlaces institucionales"
+          className="hidden md:flex items-center justify-end gap-5"
+        >
           <button
-            ref={(el) => {
-              tabRefs.current.about = el;
-            }}
             type="button"
-            role="tab"
-            aria-selected={false}
-            onMouseEnter={() => setHoveredTab('about')}
-            onFocus={() => setHoveredTab('about')}
-            onBlur={() => setHoveredTab(null)}
-            onClick={() => {
-              setHoveredTab(null);
-              onGoAbout();
-            }}
-            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-              indicatorTab === 'about'
-                ? 'text-[#1c1410]'
-                : isLightBar
-                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
-            }`}
+            onClick={onGoAbout}
+            className="text-[11px] font-bold uppercase tracking-[0.14em] opacity-75 hover:opacity-100 hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
           >
             Sobre Maktub
           </button>
-
           <button
-            ref={(el) => {
-              tabRefs.current.terminos = el;
-            }}
             type="button"
-            role="tab"
-            aria-selected={false}
-            onMouseEnter={() => setHoveredTab('terminos')}
-            onFocus={() => setHoveredTab('terminos')}
-            onBlur={() => setHoveredTab(null)}
-            onClick={() => {
-              setHoveredTab(null);
-              onOpenLegal('terminos');
-            }}
-            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-              indicatorTab === 'terminos'
-                ? 'text-[#1c1410]'
-                : isLightBar
-                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
-            }`}
+            onClick={() => onOpenLegal('terminos')}
+            className="text-[11px] font-bold uppercase tracking-[0.14em] opacity-75 hover:opacity-100 hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
           >
             Términos
           </button>
-
           <button
-            ref={(el) => {
-              tabRefs.current.privacidad = el;
-            }}
             type="button"
-            role="tab"
-            aria-selected={false}
-            onMouseEnter={() => setHoveredTab('privacidad')}
-            onFocus={() => setHoveredTab('privacidad')}
-            onBlur={() => setHoveredTab(null)}
-            onClick={() => {
-              setHoveredTab(null);
-              onOpenLegal('privacidad');
-            }}
-            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-              indicatorTab === 'privacidad'
-                ? 'text-[#1c1410]'
-                : isLightBar
-                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
-            }`}
+            onClick={() => onOpenLegal('privacidad')}
+            className="text-[11px] font-bold uppercase tracking-[0.14em] opacity-75 hover:opacity-100 hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
           >
             Privacidad
           </button>
-        </div>
-
-        {/* Derecha: Instagram (solo escritorio amplio) */}
-        <div className="hidden lg:flex items-center justify-end min-w-[100px]">
+          <span
+            aria-hidden="true"
+            className={`hidden xl:block h-3.5 w-[1px] ${isLightBar ? 'bg-[#2b1e17]/20' : 'bg-[#faf4ec]/20'}`}
+          />
           <a
             href={siteConfig.socials[0]?.href ?? 'https://www.instagram.com/maktubdulceypastel/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] font-bold uppercase tracking-[0.16em] opacity-70 hover:opacity-100 hover:text-[var(--accent)] transition-all whitespace-nowrap"
+            className="hidden xl:inline-flex text-[11px] font-bold uppercase tracking-[0.16em] opacity-70 hover:opacity-100 hover:text-[var(--accent)] transition-all whitespace-nowrap"
           >
             Instagram ↗
           </a>
-        </div>
+        </nav>
+      </div>
+
+      {/* Sub-barra compacta solo en celular para acceder a Sobre Maktub, Términos y Privacidad */}
+      <div
+        className={`md:hidden flex items-center justify-center gap-5 px-4 py-1.5 border-t text-[10px] font-bold uppercase tracking-[0.14em] ${
+          isLightBar ? 'border-[#2b1e17]/10' : 'border-white/10'
+        }`}
+      >
+        <button type="button" onClick={onGoAbout} className="opacity-80 active:opacity-100 cursor-pointer">
+          Sobre Maktub
+        </button>
+        <span aria-hidden="true" className="opacity-30">·</span>
+        <button type="button" onClick={() => onOpenLegal('terminos')} className="opacity-80 active:opacity-100 cursor-pointer">
+          Términos
+        </button>
+        <span aria-hidden="true" className="opacity-30">·</span>
+        <button type="button" onClick={() => onOpenLegal('privacidad')} className="opacity-80 active:opacity-100 cursor-pointer">
+          Privacidad
+        </button>
       </div>
 
       {/* Progreso de lectura */}

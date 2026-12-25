@@ -264,29 +264,76 @@ export function ShowroomView({
             />
 
             <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-14 items-center">
-              {/* Columna Visual con el Nombre arriba de la imagen y solo flechas para fotos */}
-              <div
-                className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}
-                style={
-                  isMobile
-                    ? undefined
-                    : {
-                        transform: shown
-                          ? 'translate3d(0, 0, 0) scale(1)'
-                          : `translate3d(${160 * visualDir}px, 24px, 0) scale(0.92)`,
-                        opacity: shown ? 1 : 0,
-                        transition: `transform 1.05s ${EASE} 50ms, opacity 0.9s ease-out 50ms`,
-                        willChange: 'transform, opacity',
-                      }
-                }
-              >
+              {/* Columna Visual: se auto-construye por piezas al scrollear (título -> escuadras -> marco 3D) */}
+              <div className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
                 <div className="max-w-[360px] sm:max-w-[460px] lg:max-w-[500px] mx-auto">
-                  {/* Nombre del producto arriba de la imagen */}
-                  <h2 className="mb-2 sm:mb-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase text-white leading-[0.95] tracking-tight">
+                  {/* Pieza 1: Nombre del producto desciende y se encaja arriba */}
+                  <h2
+                    className="mb-2 sm:mb-3 font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase text-white leading-[0.95] tracking-tight"
+                    style={
+                      isMobile
+                        ? undefined
+                        : {
+                            transform: shown
+                              ? 'translate3d(0, 0, 0)'
+                              : `translate3d(${48 * visualDir}px, -36px, 0)`,
+                            opacity: shown ? 1 : 0,
+                            transition: `transform 0.85s ${EASE} 40ms, opacity 0.7s ease-out 40ms`,
+                            willChange: 'transform, opacity',
+                          }
+                    }
+                  >
                     {product.name}
                   </h2>
 
-                  <div className="relative group">
+                  {/* Pieza 2: Marco con escuadras arquitectónicas que se ensamblan en 3D */}
+                  <div
+                    className="relative group"
+                    style={
+                      isMobile
+                        ? undefined
+                        : {
+                            transform: shown
+                              ? 'perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1)'
+                              : `perspective(1200px) translate3d(${140 * visualDir}px, 32px, 0) rotateY(${-12 * visualDir}deg) scale(0.9)`,
+                            opacity: shown ? 1 : 0,
+                            transition: `transform 1.05s ${EASE} 140ms, opacity 0.85s ease-out 140ms`,
+                            willChange: 'transform, opacity',
+                          }
+                    }
+                  >
+                    {/* Escuadras decorativas que encuadran el producto al construirse (solo escritorio) */}
+                    {!isMobile && (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-[var(--accent)] z-20"
+                          style={{
+                            transform: shown ? 'translate3d(0,0,0)' : 'translate3d(-18px,-18px,0)',
+                            opacity: shown ? 1 : 0,
+                            transition: `transform 0.8s ${EASE} 300ms, opacity 0.6s ease-out 300ms`,
+                          }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-[var(--accent)] z-20"
+                          style={{
+                            transform: shown ? 'translate3d(0,0,0)' : 'translate3d(18px,-18px,0)',
+                            opacity: shown ? 1 : 0,
+                            transition: `transform 0.8s ${EASE} 340ms, opacity 0.6s ease-out 340ms`,
+                          }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-[var(--accent)] z-20"
+                          style={{
+                            transform: shown ? 'translate3d(0,0,0)' : 'translate3d(-18px,18px,0)',
+                            opacity: shown ? 1 : 0,
+                            transition: `transform 0.8s ${EASE} 380ms, opacity 0.6s ease-out 380ms`,
+                          }}
+                        />
+                      </>
+                    )}
                     <button
                       type="button"
                       onClick={() => onOpenProduct(product)}
@@ -389,14 +436,25 @@ export function ShowroomView({
                       Elige tu opción:
                     </p>
                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      {product.variants.map((variant) => {
+                      {product.variants.map((variant, vIdx) => {
                         const active = selectedVariant === variant.name;
                         return (
                           <button
                             key={variant.name}
                             type="button"
                             onClick={() => setProductVariant(product.id, variant.name)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded text-xs font-semibold border transition-all cursor-pointer ${
+                            style={
+                              isMobile
+                                ? undefined
+                                : {
+                                    transform: shown
+                                      ? 'translate3d(0, 0, 0) scale(1)'
+                                      : `translate3d(${36 * textDir}px, 14px, 0) scale(0.88)`,
+                                    opacity: shown ? 1 : 0,
+                                    transition: `transform 0.7s ${EASE} ${260 + vIdx * 75}ms, opacity 0.6s ease-out ${260 + vIdx * 75}ms`,
+                                  }
+                            }
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded text-xs font-semibold border cursor-pointer ${
                               active
                                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[#1c1410]'
                                 : 'border-white/20 bg-white/[0.04] text-white/80 hover:border-white/45'
@@ -416,17 +474,30 @@ export function ShowroomView({
                   </div>
                 )}
 
-                {/* 6. Precio + Selector de cantidad + Botones */}
-                <div className="mt-3.5 sm:mt-6 pt-3 sm:pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                {/* Pieza 4: Línea divisoria que se dibuja + Precio + Controles encajando desde abajo */}
+                <div className="relative mt-3.5 sm:mt-6 pt-3 sm:pt-5 flex flex-wrap items-center justify-between gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-0 h-[1px] bg-white/20"
+                    style={
+                      isMobile
+                        ? undefined
+                        : {
+                            transform: shown ? 'scaleX(1)' : 'scaleX(0)',
+                            transformOrigin: textDir < 0 ? 'left' : 'right',
+                            transition: `transform 0.85s ${EASE} 360ms`,
+                          }
+                    }
+                  />
                   <div
                     className="flex items-baseline gap-2"
                     style={
                       isMobile
                         ? undefined
                         : {
-                            transform: shown ? 'translate3d(0, 0, 0)' : 'translate3d(-110px, 0, 0)',
+                            transform: shown ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 28px, 0) scale(0.9)',
                             opacity: shown ? 1 : 0,
-                            transition: `transform 0.95s ${EASE} 480ms, opacity 0.85s ease-out 480ms`,
+                            transition: `transform 0.85s ${EASE} 420ms, opacity 0.75s ease-out 420ms`,
                           }
                     }
                   >

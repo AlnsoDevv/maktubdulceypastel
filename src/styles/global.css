@@ -302,6 +302,107 @@
 }
 
 /* ==========================================================================
+   PRELOADER CINEMATOGRÁFICO (Logo rodando de izquierda a derecha)
+   ========================================================================== */
+@keyframes preloaderRollIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-72vw, 0, 0) rotate(-520deg) scale(0.55);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(26px, 0, 0) rotate(18deg) scale(1.07);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(-8px, 0, 0) rotate(-5deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes preloaderStreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, -50%, 0);
+  }
+  45% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(100%, -50%, 0);
+  }
+}
+
+@keyframes preloaderShockwave {
+  0%, 48% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  62% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes preloaderGlint {
+  0%, 55% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(140%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes preloaderTitleIn {
+  0%, 42% {
+    opacity: 0;
+    transform: translate3d(-24px, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-preloader-roll-in {
+  animation: preloaderRollIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-preloader-streak {
+  animation: preloaderStreak 1.1s ease-out forwards;
+}
+
+.animate-preloader-shockwave {
+  animation: preloaderShockwave 1.35s ease-out forwards;
+}
+
+.animate-preloader-shockwave-delayed {
+  animation: preloaderShockwave 1.45s ease-out 0.14s forwards;
+}
+
+.animate-preloader-glint {
+  animation: preloaderGlint 1.3s ease-out forwards;
+}
+
+.animate-preloader-title {
+  animation: preloaderTitleIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
    TRANSICIÓN ENTRE VISTAS (GPU pura, sin doble render ni tirones)
    ========================================================================== */
 @keyframes pageSlideFromLeft {
