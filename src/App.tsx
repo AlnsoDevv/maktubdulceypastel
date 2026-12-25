@@ -3,12 +3,13 @@ import { siteConfig, type ViewMode } from './config/site.config';
 import { getSeasonPreset } from './config/seasons';
 import { products, type Product } from './data/products';
 import { PreloaderCurtain } from './components/PreloaderCurtain';
-import { Navbar } from './components/Navbar';
+import { Navbar, type NavTabKey } from './components/Navbar';
 import { HeroLogo } from './components/HeroLogo';
 import { ShowroomView } from './components/ShowroomView';
 import { CompactView } from './components/CompactView';
 import { ExtraSections } from './components/ExtraSections';
 import { ProductPage } from './components/ProductPage';
+import { LegalPage } from './components/LegalPage';
 import { SiteFooter } from './components/SiteFooter';
 import {
   CartDrawer,
@@ -17,7 +18,7 @@ import {
   type DeliveryMethod,
 } from './components/CartDrawer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
-import { LegalModal, type LegalTab } from './components/LegalModal';
+import type { LegalTab } from './components/LegalModal';
 import { Snowfall } from './components/Decor';
 import { LiveEditorPanel } from './components/LiveEditorPanel'; // TEMPORAL: eliminar tras reunión con cliente
 import { navigateTo, parseRoute, productPath, type Route } from './lib/router';
@@ -96,7 +97,6 @@ export default function App() {
   const [activeSectionId, setActiveSectionId] = useState('hero-section');
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.pathname));
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
   const [cart, setCart] = useState<CartItem[]>(loadInitialCart);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('metro-grecia');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -106,6 +106,15 @@ export default function App() {
 
   const activeProduct = route.name === 'product' ? findProduct(route.slug) : undefined;
   const isProductPage = route.name === 'product';
+  const isHomePage = route.name === 'home';
+  const activeNavTab: NavTabKey =
+    route.name === 'about'
+      ? 'about'
+      : route.name === 'terminos'
+        ? 'terminos'
+        : route.name === 'privacidad'
+          ? 'privacidad'
+          : viewMode;
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
@@ -144,6 +153,12 @@ export default function App() {
           ? `${product.shortDescription} Pídelo por WhatsApp en ${siteConfig.brand.name}.`
           : `Producto no encontrado en ${siteConfig.brand.name}.`
       );
+    } else if (route.name === 'about') {
+      document.title = `Sobre Maktub · ${siteConfig.brand.name}`;
+    } else if (route.name === 'terminos') {
+      document.title = `Términos y Condiciones · ${siteConfig.brand.name}`;
+    } else if (route.name === 'privacidad') {
+      document.title = `Política de Privacidad · ${siteConfig.brand.name}`;
     } else {
       document.title = siteConfig.seo.title;
       description?.setAttribute(
@@ -194,9 +209,8 @@ export default function App() {
 
   // Observadores de scroll (contraste de navbar, scroll-reveal y dots laterales)
   useEffect(() => {
-    if (isProductPage) {
+    if (!isHomePage) {
       setOverLightHero(false);
-      return;
     }
 
     const revealEls = document.querySelectorAll('.reveal-item, .reveal-visual, .reveal-left, .reveal-right');
@@ -215,7 +229,7 @@ export default function App() {
     let heroObserver: IntersectionObserver | undefined;
     let dotObserver: IntersectionObserver | undefined;
 
-    if (viewMode === 'scroll') {
+    if (isHomePage && viewMode === 'scroll') {
       const heroEl = document.getElementById('hero-section');
       if (heroEl) {
         heroObserver = new IntersectionObserver(
@@ -263,10 +277,11 @@ export default function App() {
   };
 
   const handleChangeView = (nextMode: ViewMode) => {
-    if (isProductPage) {
+    const comingFromOtherPage = !isHomePage;
+    if (comingFromOtherPage) {
       navigateTo('/');
     }
-    if (nextMode === viewMode) return;
+    if (nextMode === viewMode && !comingFromOtherPage) return;
 
     window.clearTimeout(viewTransitionTimerRef.current);
     setSkipViewIntro(true);
@@ -290,18 +305,11 @@ export default function App() {
   };
 
   const handleGoAbout = () => {
-    const scrollToAbout = () => {
-      const el = document.getElementById('sobre-nosotros');
-      if (!el) return;
-      el.scrollIntoView({ behavior: isMobileViewport() ? 'auto' : 'smooth', block: 'start' });
-    };
+    navigateTo('/sobre-maktub');
+  };
 
-    if (isProductPage) {
-      navigateTo('/');
-      window.setTimeout(scrollToAbout, 80);
-      return;
-    }
-    scrollToAbout();
+  const handleOpenLegal = (tab: LegalTab) => {
+    navigateTo(tab === 'terminos' ? '/terminos' : '/privacidad');
   };
 
   const handleOpenProduct = (product: Product) => {
@@ -392,12 +400,12 @@ export default function App() {
       <div id="top" />
 
       <Navbar
-        viewMode={viewMode}
+        activeTab={activeNavTab}
         onChangeView={handleChangeView}
-        overLightHero={isProductPage ? false : overLightHero}
+        overLightHero={isHomePage ? overLightHero : false}
         onHome={handleHome}
         onGoAbout={handleGoAbout}
-        onOpenLegal={setLegalTab}
+        onOpenLegal={handleOpenLegal}
       />
 
       {isProductPage ? (
@@ -413,7 +421,7 @@ export default function App() {
               onOpenCart={() => setIsCartOpen(true)}
             />
           ) : (
-            <section className="relative min-h-screen flex items-center justify-center px-6 bg-[#2a140b] text-[#fbf3e4]">
+            <section className="relative min-h-screen flex items-center justify-center px-6 bg-[var(--olive-deep)] text-[#fbf3e4]">
               <div className="text-center max-w-md">
                 <p className="text-[11px] font-bold tracking-[0.24em] uppercase text-[var(--accent)]">
                   Error 404
@@ -435,7 +443,33 @@ export default function App() {
             </section>
           )}
 
-          <SiteFooter />
+          <SiteFooter
+            onChangeView={handleChangeView}
+            onGoAbout={handleGoAbout}
+            onOpenLegal={handleOpenLegal}
+          />
+        </main>
+      ) : route.name === 'about' ? (
+        <main key="about-page" className="pt-16">
+          <ExtraSections onOpenProduct={handleOpenProduct} />
+          <SiteFooter
+            onChangeView={handleChangeView}
+            onGoAbout={handleGoAbout}
+            onOpenLegal={handleOpenLegal}
+          />
+        </main>
+      ) : route.name === 'terminos' || route.name === 'privacidad' ? (
+        <main key={route.name}>
+          <LegalPage
+            tab={route.name}
+            onBack={handleHome}
+            onSwitchTab={handleOpenLegal}
+          />
+          <SiteFooter
+            onChangeView={handleChangeView}
+            onGoAbout={handleGoAbout}
+            onOpenLegal={handleOpenLegal}
+          />
         </main>
       ) : (
         <main key={viewMode} className={viewAnimClass}>
@@ -462,8 +496,11 @@ export default function App() {
             />
           )}
 
-          <ExtraSections onOpenProduct={handleOpenProduct} />
-          <SiteFooter />
+          <SiteFooter
+            onChangeView={handleChangeView}
+            onGoAbout={handleGoAbout}
+            onOpenLegal={handleOpenLegal}
+          />
         </main>
       )}
 
@@ -480,12 +517,6 @@ export default function App() {
       <WhatsAppFloat
         cartCount={totalCartItems}
         onOpenCart={() => setIsCartOpen(true)}
-      />
-
-      <LegalModal
-        tab={legalTab}
-        onChangeTab={setLegalTab}
-        onClose={() => setLegalTab(null)}
       />
 
       {/* Editor en vivo SOLO en desarrollo local (npm run dev); nunca existe en producción */}

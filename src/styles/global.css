@@ -403,6 +403,93 @@
 }
 
 /* ==========================================================================
+   BOTÓN BLOB LÍQUIDO ("Ver delicias" — efecto chocolate/crema fundido)
+   ========================================================================== */
+.blob-btn {
+  position: relative;
+  z-index: 1;
+  color: var(--olive, #5a2e1a);
+  background-color: transparent;
+  border-radius: 9999px;
+  transition: color 0.45s ease, transform 0.25s ease, box-shadow 0.35s ease;
+}
+
+.blob-btn::before {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--olive, #5a2e1a);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.blob-btn__inner {
+  z-index: -1;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #fffaf2;
+  pointer-events: none;
+}
+
+.blob-btn__blobs {
+  position: relative;
+  display: block;
+  height: 100%;
+  filter: url('#maktub-goo');
+}
+
+.blob-btn__blob {
+  position: absolute;
+  top: 2px;
+  width: 30%;
+  height: 100%;
+  background: var(--olive, #5a2e1a);
+  border-radius: 100%;
+  transform: translate3d(0, 150%, 0) scale(1.4);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blob-btn__blob:nth-child(1) {
+  left: 0%;
+  transition-delay: 0s;
+}
+.blob-btn__blob:nth-child(2) {
+  left: 26%;
+  transition-delay: 0.07s;
+}
+.blob-btn__blob:nth-child(3) {
+  left: 52%;
+  transition-delay: 0.14s;
+}
+.blob-btn__blob:nth-child(4) {
+  left: 76%;
+  transition-delay: 0.21s;
+}
+
+.blob-btn:hover,
+.blob-btn:focus-visible {
+  color: #fbf3e4;
+}
+
+.blob-btn:hover .blob-btn__blob,
+.blob-btn:focus-visible .blob-btn__blob {
+  transform: translate3d(0, 0, 0) scale(1.55);
+}
+
+@media (max-width: 767px) {
+  .blob-btn {
+    color: #fbf3e4;
+    background-color: var(--olive, #5a2e1a);
+  }
+  .blob-btn__inner {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    TRANSICIÓN ENTRE VISTAS (GPU pura, sin doble render ni tirones)
    ========================================================================== */
 @keyframes pageSlideFromLeft {
