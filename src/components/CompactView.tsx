@@ -334,7 +334,7 @@ export function CompactView({
                                 onQuickAdd(product, chosen, qtyMap[product.id] ?? 1);
                                 setQtyMap((prev) => ({ ...prev, [product.id]: 1 }));
                               }}
-                              className="btn-add-order px-3 h-7 rounded-lg inline-flex items-center justify-center gap-1 text-[11px] font-extrabold uppercase tracking-wider bg-[var(--accent)] text-[#1c1410] cursor-pointer"
+                              className="btn-add-order px-3 h-7 rounded-lg inline-flex items-center justify-center gap-1 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer"
                             >
                               <span className="btn-add-order__icon" aria-hidden="true">
                                 <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

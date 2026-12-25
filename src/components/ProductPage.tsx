@@ -259,7 +259,7 @@ export function ProductPage({
                 type="button"
                 onClick={() => onAddToCart(product, selectedVariant, qty)}
                 disabled={!product.inStock}
-                className="btn-add-order flex-1 min-w-[180px] px-6 py-3.5 rounded inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-[var(--accent)] text-[#1c1410] disabled:opacity-40 disabled:cursor-not-allowed shadow-lg cursor-pointer"
+                className="btn-add-order flex-1 min-w-[180px] px-6 py-3.5 rounded inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed shadow-lg cursor-pointer"
               >
                 <span className="btn-add-order__icon" aria-hidden="true">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8">
