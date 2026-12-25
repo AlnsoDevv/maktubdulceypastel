@@ -404,7 +404,6 @@ export default function App() {
         overLightHero={isHomePage ? overLightHero : false}
         onHome={handleHome}
         onGoAbout={handleGoAbout}
-        onOpenLegal={handleOpenLegal}
       />
 
       {isProductPage ? (

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { siteConfig, type ViewMode } from '../config/site.config';
 import { ChristmasLights } from './Decor';
-import type { LegalTab } from './LegalModal';
 
 export type NavTabKey = 'scroll' | 'compact' | 'about' | 'terminos' | 'privacidad';
 
@@ -11,7 +10,6 @@ interface NavbarProps {
   overLightHero: boolean;
   onHome: () => void;
   onGoAbout: () => void;
-  onOpenLegal: (tab: LegalTab) => void;
 }
 
 export function Navbar({
@@ -20,7 +18,6 @@ export function Navbar({
   overLightHero,
   onHome,
   onGoAbout,
-  onOpenLegal,
 }: NavbarProps) {
   const isLightBar = activeTab === 'scroll' && overLightHero;
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +30,10 @@ export function Navbar({
   useEffect(() => {
     const updatePill = () => {
       const btn = tabRefs.current[indicatorTab];
-      if (!btn) return;
+      if (!btn) {
+        setPillStyle({ left: 0, width: 0 });
+        return;
+      }
       setPillStyle({ left: btn.offsetLeft, width: btn.offsetWidth });
     };
     updatePill();
@@ -80,8 +80,8 @@ export function Navbar({
       } ${scrolled ? 'shadow-md md:shadow-[0_14px_40px_rgba(0,0,0,0.16)]' : 'shadow-none'}`}
     >
       <div aria-hidden="true" className="h-1.5 w-full candy-cane-bar" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] sm:h-20 flex items-center justify-between gap-3">
-        {/* Izquierda: Logo circular más grande + Marca */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+        {/* Izquierda: Logo circular + Marca */}
         <a
           href="/"
           onClick={(e) => {
@@ -93,7 +93,7 @@ export function Navbar({
         >
           {siteConfig.brand.logoImage ? (
             <>
-              <span className="h-12 w-12 sm:h-14 sm:w-14 rounded-full overflow-hidden bg-[#5a2e1a] shadow-md shrink-0 inline-flex items-center justify-center transition-transform duration-500 group-hover:rotate-[360deg]">
+              <span className="h-10 w-10 sm:h-14 sm:w-14 rounded-full overflow-hidden bg-[#5a2e1a] shadow-md shrink-0 inline-flex items-center justify-center transition-transform duration-500 group-hover:rotate-[360deg]">
                 <img
                   src={siteConfig.brand.logoImage}
                   alt={siteConfig.brand.name}
@@ -116,10 +116,10 @@ export function Navbar({
           )}
         </a>
 
-        {/* Centro: Navegación completa con píldora magnética deslizante */}
+        {/* Centro: Navegación principal con píldora magnética deslizante */}
         <div
           onMouseLeave={() => setHoveredTab(null)}
-          className={`relative flex items-center gap-0.5 p-1 rounded-xl border transition-colors max-w-[calc(100vw-5.5rem)] overflow-x-auto ${
+          className={`relative flex items-center gap-0.5 p-1 rounded-xl border transition-colors ${
             isLightBar
               ? 'border-[#2b1e17]/15 bg-[#fffaf3]/85'
               : 'border-[#f6efe6]/15 bg-[#271c16]/90'
@@ -154,7 +154,7 @@ export function Navbar({
               setHoveredTab(null);
               onChangeView('scroll');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
               indicatorTab === 'scroll'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -183,7 +183,7 @@ export function Navbar({
               setHoveredTab(null);
               onChangeView('compact');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
               indicatorTab === 'compact'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -202,7 +202,7 @@ export function Navbar({
 
           <span
             aria-hidden="true"
-            className={`mx-1 h-4 w-[1px] shrink-0 ${isLightBar ? 'bg-[#2b1e17]/15' : 'bg-[#faf4ec]/15'}`}
+            className={`mx-0.5 sm:mx-1 h-4 w-[1px] shrink-0 ${isLightBar ? 'bg-[#2b1e17]/15' : 'bg-[#faf4ec]/15'}`}
           />
 
           <button
@@ -219,7 +219,7 @@ export function Navbar({
               setHoveredTab(null);
               onGoAbout();
             }}
-            className={`relative z-10 flex items-center justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
               indicatorTab === 'about'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -228,56 +228,6 @@ export function Navbar({
             }`}
           >
             Sobre Maktub
-          </button>
-
-          <button
-            ref={(el) => {
-              tabRefs.current.terminos = el;
-            }}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'terminos'}
-            onMouseEnter={() => setHoveredTab('terminos')}
-            onFocus={() => setHoveredTab('terminos')}
-            onBlur={() => setHoveredTab(null)}
-            onClick={() => {
-              setHoveredTab(null);
-              onOpenLegal('terminos');
-            }}
-            className={`relative z-10 flex items-center justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-              indicatorTab === 'terminos'
-                ? 'text-[#1c1410]'
-                : isLightBar
-                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
-            }`}
-          >
-            Términos
-          </button>
-
-          <button
-            ref={(el) => {
-              tabRefs.current.privacidad = el;
-            }}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'privacidad'}
-            onMouseEnter={() => setHoveredTab('privacidad')}
-            onFocus={() => setHoveredTab('privacidad')}
-            onBlur={() => setHoveredTab(null)}
-            onClick={() => {
-              setHoveredTab(null);
-              onOpenLegal('privacidad');
-            }}
-            className={`relative z-10 flex items-center justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-              indicatorTab === 'privacidad'
-                ? 'text-[#1c1410]'
-                : isLightBar
-                  ? 'text-[#2b1e17]/70 hover:text-[#2b1e17]'
-                  : 'text-[#faf4ec]/70 hover:text-[#faf4ec]'
-            }`}
-          >
-            Privacidad
           </button>
         </div>
 
