@@ -550,14 +550,9 @@ export function ShowroomView({
                           onQuickAdd(product, selectedVariant, selectedQty);
                           setQtyMap((prev) => ({ ...prev, [product.id]: 1 }));
                         }}
-                        className="btn-add-order px-5 py-3 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider cursor-pointer shadow-lg"
+                        className="btn-add-order px-5 py-3 inline-flex items-center justify-center text-xs sm:text-sm font-extrabold uppercase tracking-wider cursor-pointer"
                       >
-                        <span className="btn-add-order__icon" aria-hidden="true">
-                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8">
-                            <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                          </svg>
-                        </span>
-                        <span>{siteConfig.commerce.addToCartLabel}</span>
+                        {siteConfig.commerce.addToCartLabel}
                       </button>
                     ) : (
                       <button

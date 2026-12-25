@@ -656,86 +656,6 @@
   animation: shimmerSweep 1.05s ease-out;
 }
 
-/* ==========================================================================
-   BOTÓN "AGREGAR AL PEDIDO" (Border Reveal: borde + barrido sólido izq -> der)
-   ========================================================================== */
-.btn-add-order {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: transparent;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-  transition:
-    color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s var(--ease-out-soft),
-    transform 0.25s var(--ease-spring);
-}
-
-.btn-add-order::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.btn-add-order > * {
-  position: relative;
-  z-index: 2;
-}
-
-.btn-add-order__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.42s var(--ease-spring);
-}
-
-.btn-add-order:not(:disabled):hover,
-.btn-add-order:not(:disabled):focus-visible {
-  color: #1c1410;
-  box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-
-.btn-add-order:not(:disabled):hover::before,
-.btn-add-order:not(:disabled):focus-visible::before {
-  transform: scaleX(1);
-}
-
-.btn-add-order:not(:disabled):hover .btn-add-order__icon,
-.btn-add-order:not(:disabled):focus-visible .btn-add-order__icon {
-  transform: rotate(90deg) scale(1.12);
-}
-
-.btn-add-order:not(:disabled):active {
-  transform: scale(0.97);
-  transition-duration: 0.12s;
-}
-
-@media (max-width: 767px) {
-  .btn-add-order {
-    background-color: var(--accent);
-    color: #1c1410;
-  }
-
-  .btn-add-order::before {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-add-order,
-  .btn-add-order::before,
-  .btn-add-order__icon {
-    transition: none;
-  }
-}
-
 @keyframes floatBob {
   0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
   50% { transform: translateY(-13px) rotate(calc(var(--r, 0deg) + 5deg)); }
@@ -948,4 +868,59 @@ a {
 
 .rounded-lg {
   border-radius: 0.28rem !important;
+}
+
+/* ==========================================================================
+   BOTÓN "AGREGAR AL PEDIDO" — BORDER REVEAL (barrido sólido izq → der)
+   Ubicado al final para garantizar prioridad incluso en ventanas angostas
+   ========================================================================== */
+.btn-add-order {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  color: var(--accent) !important;
+  border: 2px solid var(--accent) !important;
+  transition: color 0.4s ease, transform 0.15s ease !important;
+}
+
+.btn-add-order::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease !important;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn-add-order:not(:disabled):hover,
+.btn-add-order:not(:disabled):focus-visible {
+  color: #1c1410 !important;
+}
+
+.btn-add-order:not(:disabled):hover::before,
+.btn-add-order:not(:disabled):focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-add-order:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+@media (hover: none) {
+  .btn-add-order {
+    background-color: var(--accent) !important;
+    color: #1c1410 !important;
+  }
+
+  .btn-add-order::before {
+    display: none;
+  }
 }
