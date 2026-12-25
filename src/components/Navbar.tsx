@@ -80,8 +80,8 @@ export function Navbar({
       } ${scrolled ? 'shadow-md md:shadow-[0_14px_40px_rgba(0,0,0,0.16)]' : 'shadow-none'}`}
     >
       <div aria-hidden="true" className="h-1.5 w-full candy-cane-bar" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        {/* Izquierda: Logo circular + Marca */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] sm:h-20 flex items-center justify-between gap-3">
+        {/* Izquierda: Logo circular más grande + Marca */}
         <a
           href="/"
           onClick={(e) => {
@@ -89,11 +89,11 @@ export function Navbar({
             onHome();
           }}
           aria-label={`Ir al inicio de ${siteConfig.brand.name}`}
-          className="flex items-center gap-2.5 group focus:outline-none shrink-0"
+          className="flex items-center gap-3 group focus:outline-none shrink-0"
         >
           {siteConfig.brand.logoImage ? (
             <>
-              <span className="h-10 w-10 rounded-full overflow-hidden bg-[#5a2e1a] shadow-md shrink-0 inline-flex items-center justify-center transition-transform duration-500 group-hover:rotate-[360deg]">
+              <span className="h-12 w-12 sm:h-14 sm:w-14 rounded-full overflow-hidden bg-[#5a2e1a] shadow-md shrink-0 inline-flex items-center justify-center transition-transform duration-500 group-hover:rotate-[360deg]">
                 <img
                   src={siteConfig.brand.logoImage}
                   alt={siteConfig.brand.name}
@@ -101,10 +101,10 @@ export function Navbar({
                 />
               </span>
               <div className="hidden sm:flex flex-col leading-none">
-                <span className="font-display text-base font-bold uppercase tracking-[0.18em] leading-none">
+                <span className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.18em] leading-none">
                   {siteConfig.brand.nameFirst}
                 </span>
-                <span className="font-editorial italic text-sm leading-none mt-0.5 text-[var(--accent)]">
+                <span className="font-editorial italic text-sm sm:text-base leading-none mt-1 text-[var(--accent)]">
                   Dulce y Pastel
                 </span>
               </div>
@@ -154,7 +154,7 @@ export function Navbar({
               setHoveredTab(null);
               onChangeView('scroll');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
               indicatorTab === 'scroll'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -183,7 +183,7 @@ export function Navbar({
               setHoveredTab(null);
               onChangeView('compact');
             }}
-            className={`relative z-10 flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 ${
               indicatorTab === 'compact'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -219,7 +219,7 @@ export function Navbar({
               setHoveredTab(null);
               onGoAbout();
             }}
-            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+            className={`relative z-10 flex items-center justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
               indicatorTab === 'about'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -244,7 +244,7 @@ export function Navbar({
               setHoveredTab(null);
               onOpenLegal('terminos');
             }}
-            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+            className={`relative z-10 flex items-center justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
               indicatorTab === 'terminos'
                 ? 'text-[#1c1410]'
                 : isLightBar
@@ -269,7 +269,7 @@ export function Navbar({
               setHoveredTab(null);
               onOpenLegal('privacidad');
             }}
-            className={`relative z-10 flex items-center justify-center px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
+            className={`relative z-10 flex items-center justify-center px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold tracking-wide uppercase transition-colors duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
               indicatorTab === 'privacidad'
                 ? 'text-[#1c1410]'
                 : isLightBar
