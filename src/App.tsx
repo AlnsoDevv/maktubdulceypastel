@@ -287,6 +287,21 @@ export default function App() {
     navigateTo('/');
   };
 
+  const handleGoAbout = () => {
+    const scrollToAbout = () => {
+      const el = document.getElementById('sobre-nosotros');
+      if (!el) return;
+      el.scrollIntoView({ behavior: isMobileViewport() ? 'auto' : 'smooth', block: 'start' });
+    };
+
+    if (isProductPage) {
+      navigateTo('/');
+      window.setTimeout(scrollToAbout, 80);
+      return;
+    }
+    scrollToAbout();
+  };
+
   const handleOpenProduct = (product: Product) => {
     navigateTo(productPath(product.id));
   };
@@ -379,6 +394,7 @@ export default function App() {
         onChangeView={handleChangeView}
         overLightHero={isProductPage ? false : overLightHero}
         onHome={handleHome}
+        onGoAbout={handleGoAbout}
       />
 
       {isProductPage ? (

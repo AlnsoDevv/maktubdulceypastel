@@ -227,7 +227,6 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
   const ornaments = SEASON_ORNAMENTS[season.id];
   const contentRef = useRef<HTMLDivElement | null>(null);
   const ringARef = useRef<HTMLDivElement | null>(null);
-  const ringBRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     // En celular evitamos mover el Hero en cada frame de scroll para mantener 60fps
@@ -248,7 +247,6 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
       }
 
       ringARef.current?.style.setProperty('transform', `rotate(${(y * 0.12).toFixed(1)}deg)`);
-      ringBRef.current?.style.setProperty('transform', `rotate(${(-y * 0.16).toFixed(1)}deg)`);
     };
 
     const onScroll = () => {
@@ -327,21 +325,15 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
         style={{ willChange: 'transform, opacity' }}
       >
         <div className="relative flex items-center justify-center mb-6">
-          {/* Aros decorativos adaptados a cada estación */}
+          {/* Aros decorativos ajustados para no tocar el texto inferior */}
           <div
             ref={ringARef}
             aria-hidden="true"
-            className="pointer-events-none absolute w-72 h-72 sm:w-[22rem] sm:h-[22rem] rounded-full border-[3px] border-dashed opacity-35"
+            className="pointer-events-none absolute w-64 h-64 sm:w-[20rem] sm:h-[20rem] rounded-full border-[2.5px] border-dashed opacity-35"
             style={{ borderColor: 'var(--olive)' }}
           />
           <div
-            ref={ringBRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute w-80 h-80 sm:w-[26rem] sm:h-[26rem] rounded-full border-2 opacity-80"
-            style={{ borderColor: 'var(--season-badge, var(--accent))' }}
-          />
-          <div
-            className="pointer-events-none absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border opacity-20"
+            className="pointer-events-none absolute w-60 h-60 sm:w-[18.5rem] sm:h-[18.5rem] rounded-full border opacity-20"
             style={{ borderColor: 'var(--olive)' }}
           />
           <div className="hero-coin-scaler">
@@ -383,19 +375,32 @@ export function HeroLogo({ onSwitchCompact, ready, instant = false }: HeroLogoPr
         >
           <a
             href="#product-0"
+            onClick={(e) => {
+              e.preventDefault();
+              const target = document.getElementById('product-0');
+              if (!target) return;
+              const isMobile = window.matchMedia('(max-width: 767px)').matches;
+              target.scrollIntoView({ behavior: isMobile ? 'auto' : 'smooth', block: 'start' });
+            }}
             style={{ backgroundColor: 'var(--olive)' }}
-            className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-[#fbf3e4] hover:brightness-90 hover:-translate-y-1 hover:shadow-xl active:translate-y-0 active:scale-[0.97] transition-all duration-300 shadow-lg"
+            className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-[#fbf3e4] hover:brightness-90 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:scale-[0.97] transition-all duration-300 shadow-lg"
           >
-            <span>{siteConfig.hero.ctaLabel}</span>
-            <svg
-              className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-1"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
+            {/* Ícono animado de mouse haciendo scroll hacia abajo */}
+            <span
+              aria-hidden="true"
+              className="relative inline-flex justify-center w-4 h-6 rounded-full border-[1.8px] border-[#fbf3e4]/85 shrink-0"
             >
-              <path d="M12 5v14m0 0-5-5m5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+              <span className="w-1 h-1.5 rounded-full bg-[var(--accent)] mt-1 animate-mouse-scroll" />
+            </span>
+            <span>{siteConfig.hero.ctaLabel}</span>
+            <span aria-hidden="true" className="flex flex-col -space-y-1.5">
+              <svg className="w-3.5 h-3.5 animate-chevron-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+                <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <svg className="w-3.5 h-3.5 animate-chevron-scroll-delayed" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6">
+                <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
           </a>
           <button
             type="button"

@@ -7,6 +7,7 @@ interface NavbarProps {
   onChangeView: (mode: ViewMode) => void;
   overLightHero: boolean;
   onHome: () => void;
+  onGoAbout: () => void;
 }
 
 export function Navbar({
@@ -14,6 +15,7 @@ export function Navbar({
   onChangeView,
   overLightHero,
   onHome,
+  onGoAbout,
 }: NavbarProps) {
   const isLightBar = viewMode === 'scroll' && overLightHero;
   const [scrolled, setScrolled] = useState(false);
@@ -187,13 +189,20 @@ export function Navbar({
           </button>
         </div>
 
-        {/* Espaciador equilibrado a la derecha (el carrito ahora vive flotante sobre WhatsApp) */}
-        <div className="hidden sm:flex items-center justify-end min-w-[120px]">
+        {/* Derecha: Enlace directo a Sobre Maktub + Instagram */}
+        <div className="flex items-center justify-end gap-4 min-w-fit sm:min-w-[140px]">
+          <button
+            type="button"
+            onClick={onGoAbout}
+            className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] opacity-80 hover:opacity-100 hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Sobre Maktub
+          </button>
           <a
             href={siteConfig.socials[0]?.href ?? 'https://www.instagram.com/maktubdulceypastel/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] font-bold uppercase tracking-[0.16em] opacity-70 hover:opacity-100 hover:text-[var(--accent)] transition-all"
+            className="hidden lg:inline-flex text-[11px] font-bold uppercase tracking-[0.16em] opacity-65 hover:opacity-100 hover:text-[var(--accent)] transition-all whitespace-nowrap"
           >
             Instagram ↗
           </a>

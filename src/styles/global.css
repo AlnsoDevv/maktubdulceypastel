@@ -263,6 +263,44 @@
   animation: scrollLine 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+@keyframes mouseWheelScroll {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateY(7px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes chevronScrollDown {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
+.animate-mouse-scroll {
+  animation: mouseWheelScroll 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-chevron-scroll {
+  animation: chevronScrollDown 1.5s ease-in-out infinite;
+}
+
+.animate-chevron-scroll-delayed {
+  animation: chevronScrollDown 1.5s ease-in-out 0.25s infinite;
+}
+
 /* ==========================================================================
    TRANSICIÓN ENTRE VISTAS (GPU pura, sin doble render ni tirones)
    ========================================================================== */
